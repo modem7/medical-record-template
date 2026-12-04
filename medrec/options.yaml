@@ -1,0 +1,27 @@
+# Ready-made sentences for "how_i_work". Use an id as: - choice: <id>
+groups:
+  - question: How should clinics contact you?
+    choices:
+      - {id: contact-email, text: "Please contact me by email or letter."}
+      - {id: contact-text, text: "Please contact me by text message."}
+      - {id: contact-no-phone, text: "Please do not phone me if there is another way."}
+      - {id: contact-phone, text: "Phoning me is fine."}
+  - question: What helps during an appointment?
+    choices:
+      - {id: help-plain-language, text: "Please use direct, plain language."}
+      - {id: help-one-question, text: "Please ask one question at a time."}
+      - {id: help-time, text: "Please give me time to think before I answer."}
+      - {id: help-next-steps, text: "Please tell me what happens next."}
+  - question: What helps if you get stuck?
+    choices:
+      - {id: stuck-wait, text: "If I get stuck, please wait."}
+      - {id: stuck-prep-sheet, text: "If I get stuck, please read my preparation sheet."}
+      - {id: stuck-write, text: "If I get stuck, let me write or type my answer."}
+      - {id: stuck-supporter, text: "If I get stuck, let the person supporting me help."}
+  - question: Which adjustments help?
+    choices:
+      - {id: adjust-written-summary, text: "A written summary afterwards helps me."}
+      - {id: adjust-longer, text: "A longer appointment helps me."}
+      - {id: adjust-quiet-wait, text: "A quieter place to wait helps me."}
+      - {id: adjust-touch, text: "Please warn me before you touch me."}
+      - {id: adjust-changes, text: "Please warn me about changes."}

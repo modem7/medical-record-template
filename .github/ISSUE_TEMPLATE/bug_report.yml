@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: no-health-information
+    attributes:
+      label: Privacy check
+      description: This issue is public. Anyone can read it.
+      options:
+        - label: "This contains no real health information, names or documents."
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong
+      description: Use invented data only.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps that show the problem
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where you run it
+      description: Codespaces, or your computer and its operating system.
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages you saw
+      description: Remove every name and health detail before you paste. Use invented data only.
+      render: shell
+    validations:
+      required: false

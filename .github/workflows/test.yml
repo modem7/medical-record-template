@@ -1,0 +1,58 @@
+name: test
+
+# Invented data only: nothing here may build your record or upload output.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install fonts and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils fonts-crosextra-carlito
+
+      # Read the pin from pyproject.toml, so the browser always matches the library.
+      - name: Read the Playwright version
+        id: playwright
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(grep -oP 'playwright==\K[0-9.]+' pyproject.toml)
+          echo "version=${version}" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium
+        timeout-minutes: 10
+        env:
+          PLAYWRIGHT_VERSION: ${{ steps.playwright.outputs.version }}
+        run: uvx "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Build the invented example
+        run: ./build.sh --root examples/robin-sample --out "$RUNNER_TEMP/example" all
+
+      - name: Check the starter record
+        run: ./build.sh --root starter --out "$RUNNER_TEMP/starter" check

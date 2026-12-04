@@ -1,0 +1,8 @@
+{
+  "name": "medical-record",
+  "image": "mcr.microsoft.com/devcontainers/python:3.15",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y poppler-utils fonts-crosextra-carlito && pipx install uv && uv sync --locked && uv run playwright install --with-deps chromium"
+}

@@ -1,0 +1,12 @@
+# The professionals who look after you.
+# Add one entry for each person.
+#
+# An entry without a "for:" line is shown only in your personal record.
+# To use the example, remove the "# " at the start of each of its lines.
+
+items:
+  # - name: Dr Example
+  #   role: GP
+  #   organisation: Example Surgery
+  #   since: 2019
+  #   for: [gp]

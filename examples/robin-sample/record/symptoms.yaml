@@ -1,0 +1,28 @@
+# An invented example. Robin Sample is not a real person.
+# Each symptom goes to the GP and the physiotherapist unless it says otherwise.
+default_for: [gp, physio]
+items:
+  - area: Knees
+    title: Pain in both knees
+    detail:
+      - Worse going down stairs.
+      - Eases with rest and warmth.
+    impact: I take the lift at work and avoid walks of more than half an hour.
+    since: 2023-05
+  - area: Knees
+    title: Stiffness in the morning
+    detail:
+      - Lasts about half an hour after I get up.
+    since: 2024-01
+    for: [physio]
+  - area: Ears
+    title: Ringing in the left ear
+    impact: I mishear people at the library desk.
+    since: 2026-04
+    for: [gp]
+  - area: Knees
+    title: Clicking in the right knee when I kneel
+    detail:
+      - Mostly when I reach the bottom shelves at work.
+    since: 2025-11
+    for: []

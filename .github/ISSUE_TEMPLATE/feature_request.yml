@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a new feature or an improvement
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: no-health-information
+    attributes:
+      label: Privacy check
+      description: This issue is public. Anyone can read it.
+      options:
+        - label: "This contains no real health information, names or documents."
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve
+      description: Describe it in general words. Do not describe your own health.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What you would like to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other ways you thought about
+    validations:
+      required: false

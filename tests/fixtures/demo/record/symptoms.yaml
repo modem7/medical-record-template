@@ -1,0 +1,20 @@
+# Fictional. No default_for, so items without "for" are personal only.
+items:
+  - area: Skin
+    title: Itchy elbows in the evening
+    detail:
+      - Most evenings after 8pm.
+      - Better on holiday.
+    impact: Wears long sleeves to work.
+    since: 2024-02
+    for: [all]
+  - area: Joints
+    title: Stiff fingers in the morning
+    detail:
+      - Eases after about an hour.
+    since: 2025
+    for: [gp]
+  - area: Feet
+    title: Cold toes on some evenings
+    impact: Wears thick socks at home.
+    since: 2025-09

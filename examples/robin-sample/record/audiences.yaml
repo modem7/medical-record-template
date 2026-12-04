@@ -1,0 +1,32 @@
+# An invented example. Robin Sample is not a real person.
+# The people Robin makes documents for, and what each document shows.
+audiences:
+  gp:
+    title: Summary for my GP
+    why: Review of my knee pain and the ringing in my left ear.
+    asks:
+      - Agree whether I should try Samplazine.
+      - Chase the physiotherapy referral.
+      - Find out when my knee scan will be.
+    sections: [summary, diagnoses, how_i_work, symptoms, actions, medications, conditions, results, team, documents]
+    max_pages: 2
+  physio:
+    title: Summary for my physiotherapist
+    why: First appointment about pain in both knees.
+    asks:
+      - Suggest exercises I can do at home.
+      - Tell me which activities to avoid for now.
+    sections: [summary, background, symptoms, medications, therapies, results]
+    max_pages: 2
+  communication:
+    title: How to communicate with me
+    why: This sheet explains how I communicate and what helps me.
+    asks:
+      - Please read this before we talk.
+    sections: [how_i_work, diagnoses]
+    max_pages: 1
+  additional:
+    title: Test results, additional information
+    sheet: true
+    sections: [results]
+    max_pages: 2

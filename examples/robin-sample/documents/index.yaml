@@ -1,0 +1,8 @@
+# An invented example. Robin Sample is not a real person.
+# Letters and reports kept in this folder.
+items:
+  - file: 2024-09-joint-clinic-letter.txt
+    date: 2024-09-12
+    from: Exampleton General Hospital
+    type: letter
+    for: [gp]

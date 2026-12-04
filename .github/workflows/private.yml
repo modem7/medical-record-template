@@ -1,0 +1,30 @@
+name: private
+
+# Your copy holds health data. This fails if your copy is not private.
+
+on:
+  push:
+  pull_request:
+  public:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  private:
+    if: github.repository != 'modem7/medical-record-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository is private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility)
+          if [ "$visibility" != "private" ]; then
+            echo "::error::This repository is '${visibility}'. Make it private now: it can hold health data."
+            exit 1
+          fi

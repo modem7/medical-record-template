@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The appointment cycle</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; background: #2d3142; color: #f5f5f5; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; margin: 0 auto; }
+    h1 { font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; }
+    .name { fill: #f5f5f5; font-size: 20px; font-weight: 700; text-anchor: middle; }
+    .sub { fill: #bfc0c0; font-size: 16px; text-anchor: middle; }
+    .node { fill: #373c50; stroke: #bfc0c0; stroke-width: 1; }
+    .focal { fill: #4a3f45; stroke: #f08a59; stroke-width: 2; }
+    .line { fill: none; stroke: #bfc0c0; stroke-width: 1.5; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>The appointment cycle</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="appointment-cycle-title appointment-cycle-desc">
+        <title id="appointment-cycle-title">The appointment cycle</title>
+        <desc id="appointment-cycle-desc">Four steps in a circle: prepare a sheet, attend the appointment, record what happened, update your record, then prepare again.</desc>
+        <defs>
+          <marker id="appointment-cycle-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <path class="line" d="M644 76 H788 Q796 76 796 84 V172" marker-end="url(#appointment-cycle-arrow)"/>
+        <path class="line" d="M796 268 V356 Q796 364 788 364 H644" marker-end="url(#appointment-cycle-arrow)"/>
+        <path class="line" d="M356 364 H212 Q204 364 204 356 V268" marker-end="url(#appointment-cycle-arrow)"/>
+        <path class="line" d="M204 172 V84 Q204 76 212 76 H356" marker-end="url(#appointment-cycle-arrow)"/>
+
+        <rect class="focal" x="356" y="28" width="288" height="96" rx="6"/>
+        <text class="name" x="500" y="62">1. Prepare</text>
+        <text class="sub" x="500" y="88">Write questions in prep.yaml</text>
+        <text class="sub" x="500" y="108">Build the sheet and read it</text>
+
+        <rect class="node" x="652" y="172" width="288" height="96" rx="6"/>
+        <text class="name" x="796" y="206">2. Attend</text>
+        <text class="sub" x="796" y="232">Take the sheet with you</text>
+        <text class="sub" x="796" y="252">Use it to ask your questions</text>
+
+        <rect class="node" x="356" y="316" width="288" height="96" rx="6"/>
+        <text class="name" x="500" y="350">3. Record what happened</text>
+        <text class="sub" x="500" y="376">Write it in outcome.md</text>
+        <text class="sub" x="500" y="396">No document copies this file</text>
+
+        <rect class="node" x="60" y="172" width="288" height="96" rx="6"/>
+        <text class="name" x="204" y="206">4. Update your record</text>
+        <text class="sub" x="204" y="232">Add results, changes</text>
+        <text class="sub" x="204" y="252">and things to follow up</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

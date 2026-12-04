@@ -1,0 +1,22 @@
+# Fictional audiences for tests.
+audiences:
+  gp:
+    title: Summary for my GP
+    why: Review of the itchy elbows and treatment.
+    asks:
+      - Agree whether to change the dose of Examplamine.
+      - Chase the outstanding referral.
+    sections: [summary, diagnoses, how_i_work, symptoms, actions, medications, conditions, results, team, documents]
+    max_pages: 2
+  rash:
+    title: Summary for the specialist clinic
+    why: First appointment about the itchy elbows.
+    asks:
+      - Explain what happens next.
+    sections: [summary, symptoms, medications, results, therapies]
+    max_pages: 2
+  additional:
+    title: Test results, additional information
+    sheet: true
+    sections: [results]
+    max_pages: 2

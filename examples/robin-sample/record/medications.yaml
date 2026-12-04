@@ -1,0 +1,38 @@
+# An invented example. Robin Sample is not a real person.
+# These medicine names are made up. None of them is a real product.
+default_for: [gp, physio]
+items:
+  - name: Mockaprofen
+    dose: 200 mg twice a day
+    status: current
+    started: 2024-02
+    changes:
+      - date: 2024-02
+        dose: 100 mg twice a day
+      - date: 2024-09-16
+        dose: 200 mg twice a day
+    effect: Eases the pain a little. Mild stomach ache in the first week.
+    source: Joint clinic letter, 2024-09
+    private_note: I sometimes forget the evening tablet on work days.
+  - name: Fictorol gel
+    dose: a thin layer on both knees, up to three times a day
+    status: as_needed
+    note: Helps most before a long walk.
+    source: My update, 2026-10
+  - name: Samplazine
+    status: planned
+    note: To start only if the GP agrees.
+    for: [gp]
+  - name: Placebrine
+    dose: 10 mg each morning
+    status: tried
+    started: 2024-03
+    stopped: 2024-07
+    reason: Gave me a dry mouth and did not help the pain.
+  - name: Pretendol ear drops
+    dose: two drops in the left ear, twice a day
+    status: tried
+    started: 2026-05
+    stopped: 2026-06
+    reason: Bought from a pharmacy for the ringing. They made my ear itch.
+    for: []

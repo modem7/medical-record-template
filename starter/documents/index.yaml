@@ -1,0 +1,12 @@
+# A list of the letters and reports you keep in the documents folder.
+# Put the file in documents/, then add one entry for it here.
+#
+# An entry without a "for:" line is shown only in your personal record.
+# To use the example, remove the "# " at the start of each of its lines.
+
+items:
+  # - file: 2025-10-clinic-letter.pdf
+  #   date: 2025-10
+  #   from: Example Clinic
+  #   type: letter
+  #   for: [gp]

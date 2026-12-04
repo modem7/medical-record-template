@@ -1,0 +1,96 @@
+# Who you are: your name, date of birth and health number.
+# Also a short summary, your diagnoses, how to work with you, and background.
+#
+# A line that starts with "#" is a note. The build ignores it.
+# To use an example, remove the "# " at the start of each of its lines.
+
+# Your name, date of birth and health number are printed on every document,
+# including the communication sheet.
+name: Your Name
+dob: 2000-01-01
+
+# Your health number. Use only one of the two forms below, never both.
+# Form 1: an NHS number. It is shown with the label "NHS number".
+# nhs_number: "999 000 0002"
+# Form 2: any other health number, with your own label.
+# health_id:
+#   label: Health number
+#   number: "999 000 0002"
+
+# Entries in this file are shown to the gp and communication audiences.
+# An entry with its own "for:" line is shown only to the audiences listed there.
+# An entry with "for: []" is private. It is shown only in your personal record.
+# Each audience shows only the sections listed for it in audiences.yaml.
+# The other files work the other way: an entry there without "for:" is private.
+default_for: [gp, communication]
+
+summary:
+  # A few short lines that say why you are seeking help.
+  # - text: I have had pain in my left knee most days since 2024.
+
+diagnoses:
+  # Each diagnosis you have been given.
+  # Diagnoses go on the communication sheet unless you add "for: [gp]".
+  # With "for: [gp]", a diagnosis goes on the gp document only.
+  # - name: Example condition
+  #   since: 2020
+  #   detail: Diagnosed by the example clinic.
+
+how_i_work:
+  # What helps you to communicate and to take part in appointments.
+  # You can write your own sentence, like this:
+  # - text: Written questions are easier for me than spoken ones.
+  #
+  # You can also tick ready-made sentences. They are listed below.
+  # The sentence that will be shown is above each line, in quotes.
+  # Keep the "# " in front of the sentence lines.
+  # The same sentences are in medrec/options.yaml.
+
+  # How should clinics contact you? Remove the "# " in front of a "- choice:" line to tick it.
+  # "Please contact me by email or letter."
+  # - choice: contact-email
+  # "Please contact me by text message."
+  # - choice: contact-text
+  # "Please do not phone me if there is another way."
+  # - choice: contact-no-phone
+  # "Phoning me is fine."
+  # - choice: contact-phone
+
+  # What helps during an appointment? Remove the "# " in front of a "- choice:" line to tick it.
+  # "Please use direct, plain language."
+  # - choice: help-plain-language
+  # "Please ask one question at a time."
+  # - choice: help-one-question
+  # "Please give me time to think before I answer."
+  # - choice: help-time
+  # "Please tell me what happens next."
+  # - choice: help-next-steps
+
+  # What helps if you get stuck? Remove the "# " in front of a "- choice:" line to tick it.
+  # "If I get stuck, please wait."
+  # - choice: stuck-wait
+  # "If I get stuck, please read my preparation sheet."
+  # - choice: stuck-prep-sheet
+  # "If I get stuck, let me write or type my answer."
+  # - choice: stuck-write
+  # "If I get stuck, let the person supporting me help."
+  # - choice: stuck-supporter
+
+  # Which adjustments help? Remove the "# " in front of a "- choice:" line to tick it.
+  # "A written summary afterwards helps me."
+  # - choice: adjust-written-summary
+  # "A longer appointment helps me."
+  # - choice: adjust-longer
+  # "A quieter place to wait helps me."
+  # - choice: adjust-quiet-wait
+  # "Please warn me before you touch me."
+  # - choice: adjust-touch
+  # "Please warn me about changes."
+  # - choice: adjust-changes
+
+background:
+  # Other things about your life that matter for your care.
+  # This example is private, because of "for: []".
+  # - title: Work
+  #   text: I work part time in an office.
+  #   for: []

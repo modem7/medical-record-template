@@ -1,0 +1,7 @@
+# Fictional.
+items:
+  - file: 2026-05-clinic-letter.txt
+    date: 2026-05-14
+    from: Example Clinic
+    type: letter
+    for: [gp]

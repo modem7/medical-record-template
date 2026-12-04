@@ -1,0 +1,27 @@
+An invented example letter. None of these people or places is real.
+
+Joint Clinic, Exampleton General Hospital
+Telephone 01632 960418
+Email jointclinic@example.com
+
+12 September 2024
+
+Dr Morgan Testwell
+Sampleford Health Centre
+
+Dear Dr Testwell
+
+Robin Sample, NHS number 999 000 0002
+
+I saw Robin today for a review of Fictalis knee syndrome.
+Robin still has pain in both knees, mostly on stairs.
+Mockaprofen 100 mg twice a day helps a little.
+
+Please increase Mockaprofen to 200 mg twice a day.
+I suggest a referral to physiotherapy if the pain does not improve.
+I will see Robin again in six months.
+
+Yours sincerely
+
+Dr Lee Fictum
+Joint specialist

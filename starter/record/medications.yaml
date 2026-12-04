@@ -1,0 +1,14 @@
+# Your medicines: what you take now, and what you have tried before.
+# Add one entry for each medicine. Keep old entries and change their status.
+#
+# An entry without a "for:" line is shown only in your personal record.
+# Status is one of: current, as_needed, tapering, paused, planned, tried, ruled_out.
+# To use the example, remove the "# " at the start of each of its lines.
+
+items:
+  # - name: Examplamine
+  #   dose: 1 tablet daily
+  #   status: current
+  #   started: 2025-06
+  #   effect: Helps a little. No side effects.
+  #   for: [gp]

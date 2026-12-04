@@ -1,0 +1,39 @@
+# Fictional.
+default_for: [all]
+conditions:
+  - name: Example syndrome
+    status: active
+    since: 2019
+    detail: Stable on current treatment.
+  - name: Pretend allergy
+    status: suspected
+    since: 2026-02
+results:
+  - name: Example test
+    status: received
+    date: 2026-06
+    summary: Within the normal range.
+  - name: Pretend scan
+    status: pending
+    due: 2027-01
+  - name: Example blood panel
+    status: received
+    date: 2026-04-23
+    summary: Example blood tests done.
+    source: Clinic letter, 2026-05
+    private_note: Invented private thought ZZ-PRIVATE-NOTE-MARKER
+    detail:
+      - "Made-up marker A: 4.2 units (range 1.0-5.0), ZZ-DETAIL-MARKER"
+      - "Made-up marker B: lower than the example limit"
+  - name: Pretend hormone check
+    for: [gp]
+    status: received
+    date: 2025
+    summary: Pretend hormone tests done
+    detail:
+      - "Invented level: 12 units, ZZ-OFFSHEET-DETAIL-MARKER"
+therapies:
+  - name: Example talking therapy
+    when: Spring 2025, six sessions
+    outcome: Some useful techniques.
+    why: Suggested by the GP.

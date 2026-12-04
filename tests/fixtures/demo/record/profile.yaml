@@ -1,0 +1,31 @@
+# Fictional record for tests. Nothing here describes a real person.
+name: Sam Example
+dob: 1990-01-01
+nhs_number: "999 000 0001"
+default_for: [all]
+
+summary:
+  - text: Itchy elbows most evenings since 2024, making it hard to concentrate.
+    source: My update, 2026-05-21
+  - text: Hoping to find out why and agree a plan.
+    source: Own notes, 2026-03
+
+diagnoses:
+  - name: Example syndrome
+    since: 2019
+    detail: Diagnosed by a fictional clinic.
+  - name: Imaginary reflex disorder
+    since: 2021-06
+    for: [gp]
+
+how_i_work:
+  - text: Written questions help me more than spoken ones.
+  - text: Please give me a moment to answer.
+
+background:
+  - title: Work
+    text: Office job, mostly at a desk.
+  - title: Hobbies
+    text: Pottery and long walks. ZZ-HIDDEN-ITEM-MARKER
+    for: []
+    private_note: Keep this to myself. ZZ-PRIVATE-NOTE-MARKER

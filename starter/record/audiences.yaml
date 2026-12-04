@@ -1,0 +1,35 @@
+# The people you make documents for, and what each document shows.
+# Each audience gets its own document. You choose what it shows with "for:".
+#
+# "why" and "asks" are required, except for a test results sheet ("sheet: true").
+# If you rename or remove gp or communication, also change "default_for"
+# in profile.yaml, or the record will not load.
+# To use the example, remove the "# " at the start of each of its lines.
+
+audiences:
+  gp:
+    title: Summary for my GP
+    why: Write here why you are seeing your GP.
+    asks:
+      - Write here what you would like your GP to do.
+    sections: [summary, diagnoses, how_i_work, symptoms, actions, medications, conditions, results, therapies, team, documents]
+    max_pages: 2
+  communication:
+    title: How to communicate with me
+    why: This sheet explains how I communicate and what helps me.
+    asks:
+      - Please read this before we talk.
+    sections: [how_i_work, diagnoses]
+    max_pages: 1
+  additional:
+    title: Test results, additional information
+    sheet: true
+    sections: [results]
+    max_pages: 2
+  # physio:
+  #   title: Summary for my physiotherapist
+  #   why: First appointment about my knee.
+  #   asks:
+  #     - Suggest exercises I can do at home.
+  #   sections: [summary, symptoms, medications]
+  #   max_pages: 2

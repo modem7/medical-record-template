@@ -1,0 +1,36 @@
+# An invented example. Robin Sample is not a real person.
+# Every name, condition, medicine and place in this folder is made up.
+name: Robin Sample
+dob: 1991-03-27
+nhs_number: "999 000 0002"
+default_for: [all]
+
+summary:
+  - text: I have had pain in both knees since 2023 and stiffness since 2024. The pain is worse on stairs and after long walks.
+  - text: A ringing in my left ear makes it harder to hear people at work.
+    for: [gp]
+  - text: I would like a plan to manage the pain so that I can keep working.
+
+diagnoses:
+  - name: Fictalis knee syndrome
+    since: 2023-10
+  - name: Exemplis hearing loss, left ear
+    since: 2015
+
+how_i_work:
+  - choice: contact-email
+  - choice: help-one-question
+  - choice: stuck-write
+  - choice: adjust-quiet-wait
+  - text: Please sit on my right side and face me when you speak.
+  - text: "My email address is robin.sample@example.com."
+    for: [communication]
+
+background:
+  - title: Work
+    text: I work in a library. I stand for most of the day.
+    for: [physio]
+  - title: Choir
+    text: I sing in a community choir on Thursday evenings.
+    for: []
+    private_note: Standing for the whole rehearsal hurts, so I may stop going after the spring concert.

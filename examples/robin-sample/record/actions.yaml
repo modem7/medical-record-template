@@ -1,0 +1,15 @@
+# An invented example. Robin Sample is not a real person.
+# Things someone must chase. Each one goes to the GP unless it says otherwise.
+default_for: [gp]
+items:
+  - title: Chase the physiotherapy referral
+    owner: Sampleford Health Centre
+    status: open
+    raised: 2026-09-15
+  - title: Change Mockaprofen to a two-month prescription
+    owner: Sampleford Health Centre
+    status: unconfirmed
+  - title: Send my pain diary to the joint clinic
+    owner: Robin Sample
+    status: done
+    raised: 2026-08

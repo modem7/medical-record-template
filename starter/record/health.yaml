@@ -1,0 +1,32 @@
+# Your health: conditions, test results and therapies you have tried.
+# Write each test once in "results", and update it when a result comes in.
+#
+# An entry without a "for:" line is shown only in your personal record.
+# Add "additional" to "for:" to put a result on the test results sheet.
+# To use an example, remove the "# " at the start of each of its lines.
+
+conditions:
+  # Status is one of: active, monitoring, suspected, resolved.
+  # - name: Example condition
+  #   status: active
+  #   since: 2020
+  #   for: [gp]
+
+results:
+  # Status is one of: pending, received.
+  # Each line in "detail" goes in double quotes.
+  # The "detail" lines appear only on a results sheet and in your personal record.
+  # Other documents show the "summary" line instead.
+  # - name: Example blood test
+  #   status: received
+  #   date: 2025-09
+  #   summary: Blood tests done.
+  #   detail:
+  #     - "Example marker: 4.2 units (range 1.0 to 5.0)"
+  #   for: [gp, additional]
+
+therapies:
+  # - name: Example talking therapy
+  #   when: Six sessions in 2024
+  #   outcome: I learned some useful techniques.
+  #   for: [gp]

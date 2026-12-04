@@ -1,0 +1,1 @@
+Placeholder for a fictional clinic letter. Used only by tests.

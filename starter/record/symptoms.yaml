@@ -1,0 +1,16 @@
+# Your symptoms: what you notice, how often, and how it affects daily life.
+# Add one entry for each symptom.
+#
+# An entry without a "for:" line is shown only in your personal record.
+# Add "for:" with the audiences that should see it, for example "for: [gp]".
+# To use the example, remove the "# " at the start of each of its lines.
+
+items:
+  # - area: Knees
+  #   title: Aching knees after walking
+  #   detail:
+  #     - Most days.
+  #     - Worse after a long walk.
+  #   impact: I take the lift at work.
+  #   since: 2025-03
+  #   for: [gp]

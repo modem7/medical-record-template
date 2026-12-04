@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One record, many documents</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; background: #2d3142; color: #f5f5f5; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; margin: 0 auto; }
+    h1 { font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; }
+    .name { fill: #f5f5f5; font-size: 20px; font-weight: 700; text-anchor: middle; }
+    .sub { fill: #bfc0c0; font-size: 16px; text-anchor: middle; }
+    .label { fill: #bfc0c0; font-size: 13px; letter-spacing: 0.1em; text-anchor: middle; }
+    .node { fill: #373c50; stroke: #bfc0c0; stroke-width: 1; }
+    .focal { fill: #4a3f45; stroke: #f08a59; stroke-width: 2; }
+    .line { fill: none; stroke: #bfc0c0; stroke-width: 1.5; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>One record, many documents</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="one-record-title one-record-desc">
+        <title id="one-record-title">One record, many documents</title>
+        <desc id="one-record-desc">You write your record once. The tool builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record from it.</desc>
+        <defs>
+          <marker id="one-record-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <path class="line" d="M320 210 H404 Q412 210 412 202 V66 Q412 58 420 58 H600" marker-end="url(#one-record-arrow)"/>
+        <path class="line" d="M320 230 H452 Q460 230 460 222 V162 Q460 154 468 154 H600" marker-end="url(#one-record-arrow)"/>
+        <line class="line" x1="320" y1="250" x2="600" y2="250" marker-end="url(#one-record-arrow)"/>
+        <path class="line" d="M320 270 H452 Q460 270 460 278 V338 Q460 346 468 346 H600" marker-end="url(#one-record-arrow)"/>
+        <path class="line" d="M320 290 H404 Q412 290 412 298 V434 Q412 442 420 442 H600" marker-end="url(#one-record-arrow)"/>
+
+        <rect x="496" y="220" width="72" height="20" fill="#2d3142"/>
+        <text class="label" x="532" y="235">BUILD</text>
+
+        <rect class="focal" x="80" y="188" width="240" height="124" rx="6"/>
+        <text class="name" x="200" y="236">Your record</text>
+        <text class="sub" x="200" y="264">Plain text files</text>
+        <text class="sub" x="200" y="286">Write each fact once</text>
+
+        <rect class="node" x="600" y="24" width="320" height="68" rx="6"/>
+        <text class="name" x="760" y="54">GP document</text>
+        <text class="sub" x="760" y="76">With a one-page summary</text>
+
+        <rect class="node" x="600" y="120" width="320" height="68" rx="6"/>
+        <text class="name" x="760" y="150">Physiotherapist document</text>
+        <text class="sub" x="760" y="172">Only what that visit needs</text>
+
+        <rect class="node" x="600" y="216" width="320" height="68" rx="6"/>
+        <text class="name" x="760" y="246">Communication sheet</text>
+        <text class="sub" x="760" y="268">How to talk with you</text>
+
+        <rect class="node" x="600" y="312" width="320" height="68" rx="6"/>
+        <text class="name" x="760" y="342">Test results sheet</text>
+        <text class="sub" x="760" y="364">Full detail of shared results</text>
+
+        <rect class="node" x="600" y="408" width="320" height="68" rx="6"/>
+        <text class="name" x="760" y="438">Your personal record</text>
+        <text class="sub" x="760" y="460">Everything, for you</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

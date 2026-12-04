@@ -1,0 +1,10 @@
+# An invented example. Robin Sample is not a real person.
+# These people and places are made up.
+default_for: [gp]
+items:
+  - name: Dr Morgan Testwell
+    role: GP
+    organisation: Sampleford Health Centre
+  - name: Dr Lee Fictum
+    role: Joint specialist
+    organisation: Exampleton General Hospital

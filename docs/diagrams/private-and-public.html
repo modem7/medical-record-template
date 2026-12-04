@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your private copy and the public template</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; background: #2d3142; color: #f5f5f5; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; margin: 0 auto; }
+    h1 { font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1000px; display: block; font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; }
+    .zone { fill: none; stroke: #6b7088; stroke-width: 1; stroke-dasharray: 6 4; }
+    .zone-label { fill: #bfc0c0; font-size: 14px; letter-spacing: 0.14em; }
+    .name { fill: #f5f5f5; font-size: 20px; font-weight: 700; text-anchor: middle; }
+    .sub { fill: #bfc0c0; font-size: 16px; text-anchor: middle; }
+    .label { fill: #bfc0c0; font-size: 13px; letter-spacing: 0.1em; text-anchor: middle; }
+    .node { fill: #373c50; stroke: #bfc0c0; stroke-width: 1; }
+    .focal { fill: #4a3f45; stroke: #f08a59; stroke-width: 2; }
+    .line { fill: none; stroke: #bfc0c0; stroke-width: 1.5; }
+    .dashed { stroke-dasharray: 5 4; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Your private copy and the public template</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="private-and-public-title private-and-public-desc">
+        <title id="private-and-public-title">Your private copy and the public template</title>
+        <desc id="private-and-public-desc">The public template holds the tool, a blank starter record and an invented example. You make a private copy for your own record. Only ideas and fixes go back, never health details.</desc>
+        <defs>
+          <marker id="private-and-public-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#2d3142"/>
+
+        <rect class="zone" x="24" y="24" width="352" height="312" rx="8"/>
+        <text class="zone-label" x="44" y="56">PUBLIC: ANYONE CAN SEE IT</text>
+        <rect class="zone" x="624" y="24" width="352" height="312" rx="8"/>
+        <text class="zone-label" x="644" y="56">PRIVATE: HOLDS HEALTH DATA</text>
+
+        <line class="line" x1="344" y1="152" x2="656" y2="152" marker-end="url(#private-and-public-arrow)"/>
+        <line class="line dashed" x1="656" y1="232" x2="344" y2="232" marker-end="url(#private-and-public-arrow)"/>
+
+        <rect x="420" y="122" width="160" height="22" fill="#2d3142"/>
+        <text class="label" x="500" y="138">USE TEMPLATE</text>
+        <rect x="420" y="240" width="160" height="22" fill="#2d3142"/>
+        <text class="label" x="500" y="256">IDEAS AND FIXES</text>
+        <text class="sub" x="500" y="284">Never health details</text>
+
+        <rect class="node" x="56" y="104" width="288" height="176" rx="6"/>
+        <text class="name" x="200" y="146">Public template</text>
+        <text class="sub" x="200" y="184">The tool</text>
+        <text class="sub" x="200" y="210">A blank starter record</text>
+        <text class="sub" x="200" y="236">An invented example</text>
+
+        <rect class="focal" x="656" y="104" width="288" height="176" rx="6"/>
+        <text class="name" x="800" y="146">Your private copy</text>
+        <text class="sub" x="800" y="184">Your record and letters</text>
+        <text class="sub" x="800" y="210">Your PDF documents</text>
+        <text class="sub" x="800" y="236">Never fork. Never make public.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

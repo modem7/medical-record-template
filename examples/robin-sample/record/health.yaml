@@ -1,0 +1,44 @@
+# An invented example. Robin Sample is not a real person.
+# Conditions, results and therapies. Each one goes to every audience unless it says otherwise.
+default_for: [all]
+
+conditions:
+  - name: Fictalis knee syndrome
+    status: active
+    since: 2023-10
+  - name: Exemplis hearing loss, left ear
+    status: monitoring
+    since: 2015
+
+results:
+  - name: Blood tests
+    status: received
+    date: 2026-11-05
+    summary: Routine blood tests done.
+    source: GP surgery text message, 2026-11
+    private_note: The nurse said the low marker T is not a concern, but I want to ask the GP.
+    detail:
+      - "Marker R: 14 units (range 10 to 40)"
+      - "Marker T: 3.1 units (range 3.5 to 6.0), flagged low"
+  - name: Knee X-ray
+    status: received
+    date: 2024-01
+    summary: Mild wear in both knees. No fracture.
+  - name: Hearing test
+    status: received
+    date: 2025-06
+    summary: No change since the last test.
+    for: [additional]
+  - name: Knee ultrasound scan
+    status: pending
+    for: [gp]
+
+therapies:
+  - name: Group exercise class
+    when: Spring 2024, eight weekly sessions
+    outcome: Learned exercises to do at home. My knees felt stronger for a while.
+    why: Suggested by the joint clinic.
+  - name: Hydrotherapy
+    when: Autumn 2025, six sessions
+    outcome: Eased the pain in the water, but not for long afterwards.
+    why: Suggested by the GP.

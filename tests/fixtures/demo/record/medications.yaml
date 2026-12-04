@@ -1,0 +1,38 @@
+# Fictional drugs only.
+default_for: [all]
+items:
+  - name: Examplamine
+    brand: Exampla
+    class: example class
+    dose: 2 tablets daily
+    status: current
+    started: 2026-05
+    changes:
+      - date: 2026-05
+        dose: 1 tablet daily
+      - date: 2026-07
+        dose: 2 tablets daily
+    effect: Helps a little. No side effects.
+    prescriber: Dr Fictional
+    source: Clinic letter, 2026-05
+  - name: Otheramine
+    status: tried
+    dose: 10 units daily
+    started: 2025-11-10
+    stopped: 2026-06-02
+    reason: No effect after six months.
+    private_note: Missed some doses. ZZ-PRIVATE-NOTE-MARKER
+  - name: Placebex
+    status: as_needed
+    dose: 1 tablet when needed
+    started: 2023
+    note: Sometimes out of stock at the pharmacy.
+    source: My update, 2026-05-20
+  - name: Sampleol
+    status: planned
+    note: To start after the next review.
+    for: [gp]
+  - name: Demodrine
+    status: ruled_out
+    reason: Clashes with Examplamine.
+    for: []
