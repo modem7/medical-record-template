@@ -26,7 +26,8 @@ There is also a communication sheet, a test results sheet and a personal record.
 **What you need:**
 
 - A free GitHub account.
-- A web browser, or a computer with Linux, macOS or Windows.
+- A computer with Linux, macOS, or Windows with WSL.
+- To be comfortable with Git and a terminal. You set up, build and save your record by typing commands.
 - Time to type your details into text files.
 
 > **Privacy warning: your copy holds medical records.**
@@ -46,11 +47,11 @@ The public template can be seen by anyone. It holds the tool, a blank starter re
 Your private copy holds your record, letters and PDF documents. Never fork the template and never make your copy public.
 You can send ideas and fixes back to the template. Never send health details.
 
-The steps to make your copy are in [Set up in your browser](#set-up-in-your-browser).
+The steps to make your copy are in [Make your copy](#make-your-copy).
 
 **What GitHub receives.** GitHub stores everything that you push to your copy on GitHub's servers.
 This includes your record, your letters, your notes and your PDF documents.
-If you use Codespaces, your files are also on GitHub's servers while you edit them.
+Your files are also on your own computer, in the folder of your copy.
 The automatic checks in your copy (GitHub Actions) also run on GitHub's servers.
 
 **What an AI provider receives.** The AI assistant is optional.
@@ -112,13 +113,13 @@ GitHub's guide: [Recovery methods for two-factor authentication](https://docs.gi
 - Turn on disk encryption.
 - Install updates.
 
-### Downloaded PDFs, shared computers and Codespaces
+### Downloaded PDFs and shared computers
 
 - A downloaded PDF is an ordinary file. Anyone who can use that device may open it.
 - Delete downloaded PDFs when you no longer need them. Empty the bin too.
 - Check your email, cloud backup and printer for copies.
 - Do not use a shared or public computer for your record. If you must, sign out of GitHub and delete any downloaded files before you leave.
-- A codespace holds a copy of your files. Stop it when you finish. Delete it when you no longer need it, after you have saved your changes.
+- The folder of your copy holds every file. Anyone who can use your account on that computer can read them.
 
 ### Check who can open your copy
 
@@ -159,13 +160,17 @@ Making it private again does not remove those copies.
 Forks that were made while your copy was public stay public.
 You may want to ask for advice about anyone else whose details were in the files.
 
-## Set up in your browser
+## Set up your copy
 
-This route uses GitHub Codespaces. A codespace is a computer on GitHub's servers that you use in your browser.
-You do not need to install anything.
+You do this once, on your own computer.
+You make a private copy on GitHub, download it, install the tools and create your blank record.
+After that, you edit the files on your computer and send your changes to GitHub with Git.
 
-Codespaces has an included allowance for personal accounts, and can cost money beyond it.
-Read [GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) first.
+You need to be comfortable with Git and a terminal.
+Every step below is a command that you type, or a button on GitHub.
+
+The commands for Linux, macOS and Windows are the same after the first steps.
+On Windows you use WSL, which is Linux inside Windows.
 
 ### Make your copy
 
@@ -187,55 +192,6 @@ Read [GitHub Codespaces billing](https://docs.github.com/en/billing/concepts/pro
    You should see: your new copy, with the label **Private** next to its name.
 
 GitHub's guide: [Creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-
-### Open a codespace
-
-1. On your own copy, select the **Code** button.
-   You should see: a panel with a **Codespaces** tab.
-2. Select the **Codespaces** tab.
-   You should see: a button to create a codespace.
-3. Select **Create codespace on main**, or the **+** button.
-   You should see: an editor opening in your browser.
-4. Wait until the setup in the panel at the bottom has finished. This can take several minutes.
-   You should see: a terminal line that waits for you to type, with no setup messages still moving.
-
-GitHub's guide: [Creating a codespace for a repository](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository).
-
-### Create your blank record
-
-1. Type `./start.sh` in the terminal and press Enter.
-   You should see: `Copied the starter record into record/ and documents/index.yaml.`
-2. Type `./build.sh check` and press Enter.
-   You should see: `Record is valid.`
-
-### Save your changes
-
-A codespace is not a permanent home for your files.
-GitHub can delete a codespace that has been stopped and unused for a while.
-Changes that you have not pushed are then lost.
-Save every time you finish.
-
-1. Select the **Source Control** icon on the left.
-   You should see: a list of the files that changed.
-2. Select the **+** button beside **Changes**.
-   You should see: the files listed under **Staged Changes**.
-3. Type a short message, such as `Update record`. Do not put health details in it.
-   You should see: your message in the message box.
-4. Select the arrow beside **Commit**.
-   You should see: a list of ways to commit.
-5. Select **Commit & Push**.
-   You should see: an empty list of changes.
-6. Open your copy on GitHub in another tab.
-   You should see: your message beside the files you changed.
-
-GitHub's guides: [Using source control in your codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/using-source-control-in-your-codespace) and [Stopping and starting a codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/stopping-and-starting-a-codespace).
-
-## Set up on your computer
-
-First make your own private copy: follow [Make your copy](#make-your-copy) above.
-
-The commands for Linux, macOS and Windows are the same after the first steps.
-On Windows you use WSL, which is Linux inside Windows.
 
 ### Windows only: install WSL
 
@@ -277,6 +233,7 @@ Microsoft's guide: [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/i
 
    ```bash
    brew install poppler git
+   brew install --cask font-carlito
    ```
 
    You should see: the terminal ready for the next command, with no error.
@@ -297,9 +254,34 @@ Microsoft's guide: [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/i
    gh auth login
    ```
 
+   Choose **GitHub.com** and **HTTPS**, and answer yes when it asks to use your GitHub sign-in for Git.
    You should see: after you answer the questions, a message that you are logged in.
 
-### Get your copy and finish
+`./start.sh` uses this tool to check that your copy is private.
+Without it, `./start.sh` can only warn you.
+
+### Tell Git who you are
+
+Git puts a name and an email address on every change that you save.
+Anyone who can open your copy can see them.
+You can use the private no-reply address shown in your GitHub email settings.
+
+1. Set your name:
+
+   ```bash
+   git config --global user.name "Your Name"
+   ```
+
+   You should see: no error.
+2. Set your email address:
+
+   ```bash
+   git config --global user.email "you@example.com"
+   ```
+
+   You should see: no error.
+
+### Download your copy
 
 Replace `YOUR-NAME/YOUR-COPY` with your user name and the name of your copy.
 
@@ -331,44 +313,84 @@ Replace `YOUR-NAME/YOUR-COPY` with your user name and the name of your copy.
    ```
 
    You should see: download messages, then the terminal ready again. It may ask for your password.
-5. Create your blank record:
+
+### Create your blank record
+
+1. Create your blank record:
 
    ```bash
    ./start.sh
    ```
 
    You should see: `Copied the starter record into record/ and documents/index.yaml.`
-6. Check it:
+   If you see `This repository is public on GitHub`, you are in the template or in your own copy that is public. Nothing was copied. In the template: make your own private copy with **Use this template**, clone that copy and run `./start.sh` there. In your own copy: follow [If your copy was ever public](#if-your-copy-was-ever-public).
+2. Check it:
 
    ```bash
    ./build.sh check
    ```
 
    You should see: `Record is valid.`
+3. Build the documents once, to check that everything works:
 
-To save your changes to GitHub, do these steps each time you finish.
+   ```bash
+   ./build.sh all
+   ```
 
-1. Choose the files to save:
+   You should see: lines that start with `wrote`. A line before them may count items never marked for any audience.
+4. Save your blank record to GitHub. Follow [Save your changes](#save-your-changes).
+   You should see: your message beside the files on your copy on GitHub.
+
+### Open and edit your files
+
+Your record is a set of text files in the folder of your copy.
+Open them in any plain text editor. Do not use a word processor: it can change the files.
+
+- On Linux, open the folder in your file manager, or use an editor such as `nano` in the terminal.
+- On macOS, run `open .` in the folder to see it in Finder.
+- On Windows with WSL, your copy is inside Linux. Run `explorer.exe .` in the folder to see it in Windows.
+
+Save each file in your editor before you run a command.
+
+### Save your changes
+
+Your changes are only on your computer until you push them to GitHub.
+Save to GitHub every time you finish.
+Run these commands in the folder of your copy.
+
+1. See what changed:
+
+   ```bash
+   git status
+   ```
+
+   You should see: a list of the files that you changed. Check that every file in it is one you meant to change.
+2. Choose the files to save:
 
    ```bash
    git add -A
    ```
 
    You should see: no error.
-2. Record the change. Do not put health details in the message:
+3. Record the change. Do not put health details in the message:
 
    ```bash
    git commit -m "Update record"
    ```
 
-   You should see: a count of the files that changed. If Git asks who you are, follow the two commands that it shows, then run this step again.
-3. Send it to GitHub:
+   You should see: a count of the files that changed.
+4. Send it to GitHub:
 
    ```bash
    git push
    ```
 
    You should see: lines that end with the name of your branch.
+5. Open your copy on GitHub.
+   You should see: your message beside the files you changed.
+
+If you also change files on GitHub or on another computer, run `git pull` before you start.
+It brings those changes to this computer.
 
 ## Fill in your record
 
@@ -518,8 +540,9 @@ Medications and the rest follow on later pages.
 
 To build one document only, name the audience, for example `./build.sh gp`.
 
-In a codespace, download a PDF to read it: right-click the file and choose **Download...**.
-A downloaded file stays on your device until you delete it.
+Open the PDFs in `pdfs/` with any PDF reader.
+On Windows with WSL, run `explorer.exe pdfs` to see them in Windows.
+A PDF that you copy elsewhere stays there until you delete it.
 
 `out/` is temporary and is not saved to GitHub.
 `pdfs/` is saved to GitHub when you save your changes. It includes your personal record.
@@ -593,24 +616,25 @@ Everything in this template works without an AI assistant.
 | `not valid YAML` | The layout of a file is broken | Look for a tab, a missing space or a missing quote near the line number shown |
 | `unknown audience` | The name is not in `record/audiences.yaml` | Check the names in `record/audiences.yaml`. Correct the name, or add the audience |
 | `A record already exists in the record folder` | `./start.sh` has already run | Edit the files in `record/`. Nothing was changed |
-| `This repository is public on GitHub` | Your copy is public | Follow [If your copy was ever public](#if-your-copy-was-ever-public) |
+| `This repository is public on GitHub` or `This repository is not private on GitHub` | You are in the template, or your copy is public | In the template: make your own private copy with **Use this template**, clone it and run `./start.sh` there. See [Make your copy](#make-your-copy). In your copy: follow [If your copy was ever public](#if-your-copy-was-ever-public) |
 | `Warning: could not check that this repository is private` | `./start.sh` could not ask GitHub | Look on GitHub. The label next to the name must say **Private** |
 | `no Chromium found` | The browser that makes PDFs is missing | Run `uv run playwright install --with-deps chromium` |
 | An error that names `pdfinfo` or `pdftotext` | poppler is missing | Install poppler. See [Install the tools](#install-the-tools) |
-| A message that says `uv` is `not found` | uv is not installed, or the terminal is old | Open a new terminal. In a codespace, wait for the setup to finish |
+| A message that says `uv` is `not found` | uv is not installed, or the terminal is old | Open a new terminal. If that does not help, install uv again. See [Install the tools](#install-the-tools) |
 | `the one-page summary runs to` more than one page | The summary is too long | Shorten summary lines, asks or medicine notes |
 | `pdfs/ left unchanged` | One document failed to build | Fix the error shown above that line, then run `./pdfs.sh` again |
 | A red cross on the `private` check | Your copy may not be private | Open the check and read the message. Make your copy private |
-| Your codespace is gone | GitHub deleted it | Open a new codespace. Only changes that you pushed are still there |
+| `rejected` when you run `git push` | Your copy on GitHub has changes that this computer does not have | Run `git pull`, then `git push` again |
+| `Please tell me who you are` from Git | Git does not know your name and email address | Follow [Tell Git who you are](#tell-git-who-you-are), then run the command again |
 
 ## Privacy and limits
 
 - This is not medical advice.
 - This is not a clinical record system. It does not replace the records that your clinicians keep.
-- There is no encryption. Your files are plain text. Anyone who can open your copy, your codespace or your computer can read them.
+- There is no encryption. Your files are plain text. Anyone who can open your copy or your computer can read them.
 - You are responsible for what your documents say and who you give them to.
 - Use **Use this template**, choose **Private**, and never fork.
-- Codespaces and GitHub store your data on GitHub's servers.
+- GitHub stores everything that you push on GitHub's servers.
 - Text that you paste into an AI assistant goes to that provider.
 - If you delete a file, older versions of it remain in the history of your copy.
 

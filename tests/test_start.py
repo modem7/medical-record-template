@@ -276,9 +276,20 @@ def assert_copied(root: Path):
     load(root)
 
 
-def assert_refused(result, before, root, log=None):
+COPY_HINT = ('Make your own private copy with "Use this template" on GitHub, '
+             'clone that copy, and run ./start.sh there.')
+
+
+def assert_refused(result, before, root, log=None, not_private=False):
+    """Refused with one line, plus the private copy hint when the repository is not private."""
     assert result.returncode == 1, result.stderr
-    assert len(result.stderr.strip().splitlines()) == 1, result.stderr
+    lines = result.stderr.strip().splitlines()
+    if not_private:
+        assert len(lines) == 2, result.stderr
+        assert lines[1] == COPY_HINT, result.stderr
+    else:
+        assert len(lines) == 1, result.stderr
+        assert "Use this template" not in result.stderr
     assert snapshot(root) == before
     if log is not None:
         assert not log.exists()
@@ -365,8 +376,9 @@ def test_start_refuses_without_starter(copy, tmp_path):
 def test_start_refuses_when_not_private(copy, tmp_path, answer):
     before = snapshot(copy)
     result = run(copy, base_env(tmp_path, fake_gh(tmp_path / "gh.log", answer)))
-    assert_refused(result, before, copy)
-    assert "private" in result.stderr or "public" in result.stderr
+    assert_refused(result, before, copy, not_private=True)
+    first = result.stderr.splitlines()[0]
+    assert "private" in first or "public" in first
 
 
 def failing(tool: str, when: str, then: str = "exit 1") -> str:
@@ -465,7 +477,7 @@ def test_start_checks_push_urls(copy, tmp_path):
     git(copy, env, "remote", "set-url", "--add", "--push", "origin",
         "git@github.com:example-owner/public-mirror.git")
     before = snapshot(copy)
-    assert_refused(run(copy, env), before, copy)
+    assert_refused(run(copy, env), before, copy, not_private=True)
     text = log.read_text()
     assert "https://github.com/example-owner/public-mirror" in text
 
@@ -640,7 +652,7 @@ def test_start_checks_the_push_remote(copy, tmp_path, setting):
                             capture_output=True, text=True, check=True).stdout.strip()
     git(copy, env, "config", setting.format(branch=branch), "mirror")
     before = snapshot(copy)
-    assert_refused(run(copy, env), before, copy)
+    assert_refused(run(copy, env), before, copy, not_private=True)
     assert "https://github.com/example-owner/public-mirror" in log.read_text()
 
 
@@ -717,7 +729,7 @@ def test_start_checks_the_branch_remote(copy, tmp_path):
     git(copy, env, "remote", "add", "mirror", "https://github.com/example-owner/public-mirror.git")
     git(copy, env, "config", f"branch.{current_branch(copy, env)}.remote", "mirror")
     before = snapshot(copy)
-    assert_refused(run(copy, env), before, copy)
+    assert_refused(run(copy, env), before, copy, not_private=True)
     assert "https://github.com/example-owner/public-mirror" in log.read_text()
 
 
@@ -756,6 +768,7 @@ def test_start_url_push_remote_never_passes_the_token_to_git(copy, tmp_path, nam
               f'echo "$*" >> "{gitlog}"\nexec {shutil.which("git")} "$@"\n')
     result = run(copy, env)
     assert result.returncode == code, result.stderr
+    assert (COPY_HINT in result.stderr) == (code == 1), result.stderr
     assert f"https://github.com/example-owner/{name}" in log.read_text()
     assert "ZZTOKEN" not in gitlog.read_text()
     assert "ZZTOKEN" not in log.read_text()

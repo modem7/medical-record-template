@@ -13,10 +13,14 @@ unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
 # Seconds to wait for GitHub before giving up on the privacy check.
 GH_LIMIT=10
 
+# Print each argument on its own line, then stop.
 refuse() {
-  printf '%s\n' "$1" >&2
+  printf '%s\n' "$@" >&2
   exit 1
 }
+
+# Added when the repository is not private.
+COPY_HINT='Make your own private copy with "Use this template" on GitHub, clone that copy, and run ./start.sh there.'
 
 dir=$(dirname "$0" 2>/dev/null) || dir=""
 [ -n "$dir" ] || refuse "Could not find the folder that start.sh is in, so nothing was copied."
@@ -230,8 +234,8 @@ $other"
     ask_gh "$repo"
     case $answer in
       PRIVATE) ;;
-      PUBLIC) refuse "This repository is public on GitHub, so nothing was copied." ;;
-      INTERNAL) refuse "This repository is not private on GitHub, so nothing was copied." ;;
+      PUBLIC) refuse "This repository is public on GitHub, so nothing was copied." "$COPY_HINT" ;;
+      INTERNAL) refuse "This repository is not private on GitHub, so nothing was copied." "$COPY_HINT" ;;
       *) unknown=yes ;;
     esac
   done <<EOF
