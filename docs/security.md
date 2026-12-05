@@ -13,9 +13,6 @@ Anyone who gets into your GitHub account can read your record.
 
 ## Turn on two-factor authentication
 
-<details>
-<summary>Show: the steps to turn it on</summary>
-
 1. Select your profile picture on GitHub.
    You should see: a menu.
 2. Select **Settings**.
@@ -29,12 +26,7 @@ Anyone who gets into your GitHub account can read your record.
 
 GitHub's guide: [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 
-</details>
-
 ## Add a passkey where you can
-
-<details>
-<summary>Show: the steps to add a passkey</summary>
 
 A passkey lets you sign in with your fingerprint, your face, a PIN or a security key.
 
@@ -46,8 +38,6 @@ A passkey lets you sign in with your fingerprint, your face, a PIN or a security
    You should see: the passkey in your list.
 
 GitHub's guide: [Managing your passkeys](https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys).
-
-</details>
 
 ## Passwords and recovery codes
 
@@ -74,9 +64,6 @@ GitHub's guide: [Recovery methods for two-factor authentication](https://docs.gi
 
 ## Check who can open your copy
 
-<details>
-<summary>Show: the list of checks</summary>
-
 Do these checks when you set up, and again from time to time.
 Remove anything that you do not recognise or no longer use.
 
@@ -93,12 +80,7 @@ Remove anything that you do not recognise or no longer use.
 
 An app that can read your repository can read your record.
 
-</details>
-
 ## If your copy was ever public
-
-<details>
-<summary>Show: what to do now</summary>
 
 Assume that other people have seen and copied what was in it.
 Making it private again does not remove those copies.
@@ -118,5 +100,3 @@ Making it private again does not remove those copies.
 
 Forks that were made while your copy was public stay public.
 You may want to ask for advice about anyone else whose details were in the files.
-
-</details>
