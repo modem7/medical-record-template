@@ -22,4 +22,4 @@ Report problems in the code or the documents of this template.
 
 Your own copy is yours.
 Nobody who maintains this template can see it or repair it.
-If your copy was ever public, read "Keep your account and devices safe" in the [README](README.md#keep-your-account-and-devices-safe).
+If your copy was ever public, read [If your copy was ever public](docs/security.md#if-your-copy-was-ever-public).

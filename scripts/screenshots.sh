@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 set +x
-# Makes the README screenshots in docs/images/ from the invented example.
+# Makes the documentation screenshots in docs/images/ from the invented example.
 # Run from the root of the repo: ./scripts/screenshots.sh
 # Needs uv, Playwright's Chromium and pdftoppm (poppler).
 # Works with macOS bash 3.2 and BSD tools.
