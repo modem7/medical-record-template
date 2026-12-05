@@ -25,7 +25,9 @@ def test_full_date_and_date_object():
     assert (d.text, d.earliest, d.latest) == ("2026-05-10", date(2026, 5, 10), date(2026, 5, 10))
 
 
-@pytest.mark.parametrize("bad", ["2026-13", "May 2026", "2026-02-30", "26", "", True, 3.5, None])
+@pytest.mark.parametrize("bad", ["2026-13", "May 2026", "2026-02-30", "26", "", True, 3.5, None,
+                                 "\uff12\uff10\uff12\uff16-07-01", "\u0662\u0660\u0662\u0666",
+                                 "2026-\u0660\u0667"])
 def test_bad(bad):
     with pytest.raises(ValueError):
         parse_date(bad)

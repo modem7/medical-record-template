@@ -20,7 +20,7 @@ from .view import visible
 
 PREP_KEYS = ("date", "audience", "who", "updates", "questions", "bring")
 LIST_KEYS = ("updates", "questions", "bring")
-FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FULL_DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 OUTCOME_TEMPLATE = """# Outcome
 
 Notes for yourself. This file is never copied into any document.

@@ -2,11 +2,13 @@
 
 import shutil
 import tempfile
+from datetime import date
 
 import pytest
 import yaml
 
 from medrec import appointments, build, pdfs
+from medrec.model import load
 
 from conftest import DEMO
 
@@ -70,8 +72,10 @@ def test_layout(refreshed):
     out = root / "pdfs"
     assert sorted(p.name for p in out.iterdir()) == ["gp", "personal", "rash", "test-results"]
     assert sorted(p.name for p in (out / "gp").iterdir()) == [
-        "Sam_Example_2026-07-01-gp.pdf", "Sam_Example_gp.pdf", "Sam_Example_gp_summary.pdf"]
-    assert sorted(p.name for p in (out / "test-results").iterdir()) == ["Sam_Example_additional.pdf"]
+        "Sam_Example_2026-07-01-gp.pdf", "Sam_Example_gp.pdf", "Sam_Example_gp_summary.pdf",
+        "omitted.txt"]
+    assert sorted(p.name for p in (out / "test-results").iterdir()) == [
+        "Sam_Example_additional.pdf", "omitted.txt"]
     assert sorted(p.name for p in (out / "personal").iterdir()) == ["Sam_Example_personal.pdf"]
 
 
@@ -84,11 +88,21 @@ def test_appointment_sheets_go_to_their_audience(refreshed):
 def test_only_pdfs_and_no_stale_files(refreshed):
     root, _ = refreshed
     files = [p for p in (root / "pdfs").rglob("*") if p.is_file()]
-    assert files and all(p.suffix == ".pdf" for p in files)
-    assert all(p.read_bytes().startswith(b"%PDF") for p in files)
+    assert files and all(p.suffix == ".pdf" or p.name == "omitted.txt" for p in files)
+    assert all(p.read_bytes().startswith(b"%PDF") for p in files if p.suffix == ".pdf")
     for rel in STALE:
         assert not (root / "pdfs" / rel).exists()
     assert not (root / "pdfs" / "old-folder").exists()
+
+
+def test_omitted_list_saved_beside_pdfs(refreshed, tmp_path):
+    root, _ = refreshed
+    record = load(root)
+    written = build.build_one(record, "gp", tmp_path, False, date.today())
+    omitted = [p for p in written if p.name == "omitted.txt"]
+    assert len(omitted) == 1
+    assert (root / "pdfs" / "gp" / "omitted.txt").read_bytes() == omitted[0].read_bytes()
+    assert not (root / "pdfs" / "personal" / "omitted.txt").exists()
 
 
 def test_out_untouched_and_temp_removed(refreshed):

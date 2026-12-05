@@ -2,6 +2,7 @@
 
 Everything is built into a private temporary folder, never <root>/out.
 pdfs/ is replaced only when every document and appointment sheet built.
+Each professional's folder also holds omitted.txt.
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ from .model import PERSONAL, RecordError, load
 
 # Audience keys whose pdfs/ folder has another name.
 FOLDER_NAMES = {"additional": "test-results"}
+# Written by build_one beside each professional's documents; copied too.
+OMITTED = "omitted.txt"
 
 
 def folder_for(audience: str) -> str:
@@ -104,12 +107,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"error: {name}: {exc}", file=sys.stderr)
                 continue
             for path in written:
-                if path.suffix != ".pdf":
+                # Keep each PDF and the list of what a document leaves out.
+                if path.suffix != ".pdf" and path.name != OMITTED:
                     continue
                 rel = f"{folder_for(audience)}/{path.name}"
                 if rel in files:
                     failed.append(name)
-                    print(f"error: {name}: two PDFs would be pdfs/{rel}", file=sys.stderr)
+                    print(f"error: {name}: two files would be pdfs/{rel}", file=sys.stderr)
                     continue
                 files[rel] = path
         if failed:
@@ -120,7 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     for rel in sorted(files):
         print(f"wrote pdfs/{rel}")
     folders = len({rel.split("/")[0] for rel in files})
-    print(f"{len(files)} PDF(s) in {folders} folder(s)")
+    count = sum(rel.endswith(".pdf") for rel in files)
+    print(f"{count} PDF(s) in {folders} folder(s)")
     return 0
 
 

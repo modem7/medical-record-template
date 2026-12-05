@@ -41,7 +41,7 @@ body:
     id: environment
     attributes:
       label: Where you run it
-      description: Your operating system, such as Ubuntu 24.04, macOS 15 or Windows 11 with WSL.
+      description: The GitHub website, or your operating system if you work on your own computer.
     validations:
       required: false
 

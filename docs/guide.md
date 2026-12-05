@@ -7,6 +7,7 @@ Back to the [README](../README.md).
 ![Diagram: your record builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record.](images/diagram-one-record.png)
 
 You write your record once, in plain text files.
+You edit them on the GitHub website. After each change, GitHub builds your documents again.
 The picture shows what the tool builds for the invented example.
 There is a GP document with a one-page summary, and a physiotherapist document.
 There is also a communication sheet, a test results sheet and a personal record.
@@ -16,6 +17,8 @@ There is also a communication sheet, a test results sheet and a personal record.
 Each file starts with notes that say what goes in it, with examples.
 A line that starts with `#` is a note. The build ignores it.
 To use an example, remove the `# ` at the start of each of its lines.
+To edit a file, open it, select the pencil (**Edit file**), make your changes and select **Commit changes...**.
+Choose **Commit directly to the `main` branch**, then select **Commit changes**.
 Use spaces, not tabs. Keep the lines lined up as they are in the example.
 Put text in double quotes if it contains a colon or ` #`.
 
@@ -29,8 +32,14 @@ Put text in double quotes if it contains a colon or ` #`.
 | Your clinicians | `record/team.yaml` |
 | The people you make documents for, and what each document shows | `record/audiences.yaml` |
 | A list of your letters and reports | `documents/index.yaml`, with the files in `documents/` |
-| Private thoughts and research, for your own document only | `notes/`, in files that end `.md` (make the folder yourself) |
+| Private thoughts and research, for your own document only | `notes/`, in files that end `.md` |
 | Original text that you pasted for an AI assistant, kept unchanged. The build never reads it | `sources/` |
+
+**Letters and reports.** To upload a file, open the `documents/` folder, select **Add file**, then **Upload files**.
+Choose the file, choose **Commit directly to the `main` branch** and select **Commit changes**.
+Then list the file in `documents/index.yaml`.
+
+**A new file.** To make the `notes/` folder and a note in it, select **Add file**, then **Create new file**, and type a name such as `notes/ideas.md`.
 
 A full invented example is in [`examples/robin-sample/`](../examples/robin-sample/).
 Robin Sample is not a real person.
@@ -115,11 +124,11 @@ A document shows an entry only if it also includes that section.
 - Your personal record shows everything, including private notes and your `notes/` files. Do not hand it to anyone unless you mean to share all of it.
 - The test results sheet (`additional`) shows the full detail of every result on it. Anyone who is given that sheet sees all of it.
 
-`./build.sh` writes a file named `omitted.txt` beside each professional document.
+GitHub saves a file named `omitted.txt` in each folder under `pdfs/`, except `personal`.
 It lists every whole entry that the document leaves out, and why.
 It does not list parts of an entry, such as private notes or result detail, or your `notes/` files.
 Read it. Look first at the entries under **Never marked for any audience**.
-`omitted.txt` is for you only.
+`omitted.txt` is for you only. Do not send it to anyone. If you download a whole folder, leave it out of what you share.
 
 ## Make your documents
 
@@ -131,63 +140,53 @@ Then come why Robin is there, what Robin is asking for and a summary.
 Then come diagnoses, how Robin works best, symptoms and things to chase.
 Medications and the rest follow on later pages.
 
-1. Check your record:
+GitHub builds your documents after you commit a change to the `main` branch.
 
-   ```bash
-   ./build.sh check
-   ```
-
-   You should see: `Record is valid.`
-2. Build every document:
-
-   ```bash
-   ./build.sh all
-   ```
-
-   You should see: lines that start with `wrote`. A line before them may count items never marked for any audience.
-3. Read the `omitted.txt` file in each audience folder under `out/`.
+1. Select **Actions** and wait for the `record` run to finish.
+   You should see: a green tick.
+2. Open the `pdfs/` folder in your copy.
+   You should see: one folder for each audience, and the folders `communication`, `personal` and `test-results`.
+3. Open the `omitted.txt` file in each folder except `personal`.
    You should see: a list of what each document leaves out.
-4. Refresh the PDF folder:
-
-   ```bash
-   ./pdfs.sh
-   ```
-
-   You should see: lines that start with `wrote pdfs/`, then a count of the PDFs.
-5. Read every page of each PDF in `pdfs/`.
+4. Read every page of each PDF.
    You should see: only what you mean that person to see, with no page that breaks in a strange place.
 
-To build one document only, name the audience, for example `./build.sh gp`.
-
-Open the PDFs in `pdfs/` with any PDF reader.
-On Windows with WSL, run `explorer.exe pdfs` to see them in Windows.
-A PDF that you copy elsewhere stays there until you delete it.
-
-`out/` is temporary and is not saved to GitHub.
-`pdfs/` is saved to GitHub when you save your changes. It includes your personal record.
+Nobody checks the pages before GitHub saves them.
+`pdfs/` includes your personal record.
+Do not put your own files in `pdfs/`: each build replaces the whole folder. Letters go in `documents/`.
+A PDF that you download stays on your device until you delete it.
 
 A longer professional document also gets a one-page summary, in a file that ends `_summary`.
-If the summary would be longer than one page, the build tells you. Shorten your summary lines, asks or medicine notes.
+If the summary would be longer than one page, the build fails. Shorten your summary lines, asks or medicine notes.
+
+If the build has warnings, you see a green tick and a file named `BUILD-REPORT.md`. Read it.
+GitHub removes the file after a build with no problems.
+
+To build again without a change, select **Actions**, `record`, **Run workflow**, then **Run workflow** again.
 
 ## Appointments
 
 ![Diagram: four steps in a circle. Prepare a sheet, attend, record what happened, then update your record.](images/diagram-appointment-cycle.png)
 
-First, write your questions in `prep.yaml`, build the sheet and read it.
+First, write your questions in `prep.yaml`, wait for the build and read the sheet.
 Second, take the sheet to the appointment and use it to ask your questions.
 Third, write what happened in `outcome.md`. No document copies this file.
 Fourth, add results, changes and things to follow up to your record. Then prepare for the next appointment.
 
-1. Create the appointment. Use your own date, audience and name:
+1. Open `appointments/new.yaml` and select the pencil (**Edit file**). Fill in the date, the audience and, if you like, a name:
 
-   ```bash
-   ./appt.sh new --with gp --date 2027-03-01 --who "Dr Example"
+   ```yaml
+   date: 2027-03-01
+   audience: gp
+   who: "Dr Example"
    ```
 
-   You should see: `created`, followed by the new folder `appointments/2027-03-01-gp`.
-2. Open `prep.yaml` in that folder.
-   You should see: the date, the audience and three lists.
-3. Replace each `[]` after `questions` and `bring` with your own lines, each starting `- `, like this:
+   You should see: your three lines in the file.
+2. Commit the change to `main`, then wait for the `record` run.
+   You should see: a new folder, `appointments/2027-03-01-gp`, and `appointments/new.yaml` empty again.
+3. Open `prep.yaml` in that folder and select the pencil.
+   You should see: the date, the audience and some lists.
+4. Replace each `[]` after `questions` and `bring` with your own lines, each starting `- `, like this:
 
    ```yaml
    questions:
@@ -197,21 +196,15 @@ Fourth, add results, changes and things to follow up to your record. Then prepar
    ```
 
    You should see: your lines in the file. What you write there appears on the sheet exactly as written.
-4. Save the file.
-   You should see: no mark for unsaved changes.
-5. Build the sheet to take with you:
-
-   ```bash
-   ./appt.sh build appointments/2027-03-01-gp
-   ```
-
-   You should see: lines that start with `wrote`, with files in `out/appointments/`.
+5. Commit the change to `main`, then wait for the `record` run.
+   You should see: the appointment sheet in the folder of that audience under `pdfs/`.
 6. Read the sheet.
    You should see: only what you mean to share.
 7. After the appointment, write what happened in `outcome.md` in the same folder as `prep.yaml`.
    You should see: your notes in the file. This file is never copied into any document.
 
-`./appt.sh list` shows your appointments, newest first.
+If the request has a problem, such as a wrong audience name, `appointments/new.yaml` stays as you typed it.
+Open `BUILD-REPORT.md`, correct the file and commit it again.
 
 ## Optional: an AI assistant
 
@@ -229,20 +222,190 @@ Everything in this template works without an AI assistant.
 
 ## If something goes wrong
 
+Messages about your files are in `BUILD-REPORT.md`. Other messages are in the run: select **Actions**, then the run.
+
 | What you see | What it means | What to do |
 |---|---|---|
-| `Record is invalid` with a list | A file has a mistake | Read each line. It names the file and the entry. Fix them, then run `./build.sh check` again |
+| A red cross on `record`, and `BUILD-REPORT.md` describes a problem | A file or the appointment request has a mistake | Read the report, fix the file and commit the change. If the build failed, the old PDFs are kept. If only the appointment request failed, the PDFs are new |
+| A `record` run is cancelled | A newer change replaced it | Wait for the newer run |
+| `Record is invalid` with a list | A file has a mistake | Read each line. It names the file and the entry |
 | `not valid YAML` | The layout of a file is broken | Look for a tab, a missing space or a missing quote near the line number shown |
-| `unknown audience` | The name is not in `record/audiences.yaml` | Check the names in `record/audiences.yaml`. Correct the name, or add the audience |
-| `A record already exists in the record folder` | `./start.sh` has already run | Edit the files in `record/`. Nothing was changed |
-| `This repository is public on GitHub` or `This repository is not private on GitHub` | You are in the template, or your copy is public | In the template: make your own private copy with **Use this template**, clone it and run `./start.sh` there. See [Make your copy](../README.md#make-your-copy). In your copy: follow [If your copy was ever public](security.md#if-your-copy-was-ever-public) |
+| `unknown audience` | The name is not in `record/audiences.yaml` | Correct the name, or add the audience |
+| `already exists`, about an appointment | There is already a folder for that date and audience | Edit that folder, or change the request and commit it again |
+| `the one-page summary runs to` more than one page | The summary is too long | Shorten summary lines, asks or medicine notes |
+| A red cross on `record`, and no report that explains it | The run stopped before it could build, or it found the same problem as last time | If the report shows a problem that you have not fixed, fix it. If not, open the run, select **Re-run jobs**, **Re-run all jobs**, then **Re-run jobs** |
+| `Could not copy the starter record` | The first setup did not finish | Select **Re-run jobs** |
+| `Could not read the repository visibility` | GitHub did not answer | Select **Re-run jobs** |
+| `The repository is not private` | Your copy is public | Follow [If your copy was ever public](security.md#if-your-copy-was-ever-public) |
+| `This workflow runs only on the default branch` | The run was started on another branch | Run it on `main` |
+| You saved a change, but no `record` run started | You saved to a new branch or a pull request, or you changed a file that GitHub does not build from | Commit the change to `main`, or merge the pull request. Or select **Actions**, `record`, **Run workflow** |
+| `The push was rejected, probably because the branch moved` | You saved another change while GitHub was building | Wait for the newer run. If there is none, select **Run workflow** |
+| `A file or folder that GitHub updates is a link` | A link was added where GitHub expects a file or folder | Delete the link, or replace it with a normal file or folder |
+| A red cross on the `private` check | Your copy may not be private | Open the check and read the message. Make your copy private |
+
+## Work on your own computer (optional)
+
+You do not need this. Everything above works on the GitHub website.
+You need a computer with Linux, macOS or Windows with WSL, and to be comfortable with Git and a terminal.
+
+### Install the tools
+
+**Windows only:** first [install WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Open PowerShell as administrator and run:
+
+```powershell
+wsl --install
+```
+
+Or open Command Prompt as administrator and run:
+
+```bat
+wsl --install
+```
+
+Restart your computer, open Ubuntu and do all later steps there.
+
+On Linux (Ubuntu or Debian) and WSL:
+
+```bash
+sudo apt update && sudo apt install -y poppler-utils git curl fonts-crosextra-carlito
+```
+
+On macOS, with [Homebrew](https://brew.sh):
+
+```bash
+brew install poppler git
+brew install --cask font-carlito
+```
+
+Then install uv, which runs Python for you:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Close the terminal and open a new one.
+Install the GitHub command line tool from [cli.github.com](https://cli.github.com), then sign in.
+Choose **GitHub.com** and **HTTPS**, and answer yes when it asks to use your GitHub sign-in for Git.
+
+```bash
+gh auth login
+```
+
+### Tell Git who you are
+
+Anyone who can open your copy can see this name and email address.
+You can use the private no-reply address shown in your GitHub email settings.
+
+```bash
+git config --global user.name "Your Name"
+```
+
+```bash
+git config --global user.email "you@example.com"
+```
+
+### Get your copy
+
+Replace `YOUR-NAME/YOUR-COPY` with your user name and the name of your copy.
+
+```bash
+gh repo clone YOUR-NAME/YOUR-COPY
+```
+
+```bash
+cd YOUR-COPY
+```
+
+```bash
+uv sync
+```
+
+```bash
+uv run playwright install --with-deps chromium
+```
+
+GitHub has already made your blank record. If there is no `record/` folder, run `./start.sh`.
+You should see: `Copied the starter record into record/ and documents/index.yaml.`
+
+### Before you start work
+
+GitHub adds commits to your copy when it builds. Get them first:
+
+```bash
+git pull
+```
+
+### Check and build
+
+Edit files with a plain text editor, not a word processor. Save each file before you run a command.
+On Windows with WSL, run `explorer.exe .` to see your folder.
+
+```bash
+./build.sh check
+```
+
+You should see: `Record is valid.`
+
+```bash
+./build.sh all
+```
+
+You should see: lines that start with `wrote`. The files are in `out/`, with an `omitted.txt` file beside each professional document.
+To build one document only, name the audience, for example `./build.sh gp`.
+`out/` is temporary and is not saved to GitHub.
+
+```bash
+./pdfs.sh
+```
+
+You should see: lines that start with `wrote pdfs/`, then a count of the PDFs.
+On Windows with WSL, run `explorer.exe pdfs` to see them in Windows.
+
+### Appointments
+
+```bash
+./appt.sh new --with gp --date 2027-03-01 --who "Dr Example"
+```
+
+```bash
+./appt.sh build appointments/2027-03-01-gp
+```
+
+`./appt.sh list` shows your appointments, newest first.
+
+### Save your changes
+
+Check the list from `git status`: every file in it should be one you meant to change.
+Do not put health details in the message.
+
+```bash
+git status
+```
+
+```bash
+git add -A
+```
+
+```bash
+git commit -m "Update record"
+```
+
+```bash
+git push
+```
+
+If the push is rejected, run `git pull --no-rebase`, then `git push` again.
+If Git reports a conflict in `pdfs/`, run `./pdfs.sh`, then `git add -A`, `git commit --no-edit` and `git push`.
+
+### Problems on your own computer
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `A record already exists in the record folder` | You already have a record | Edit the files in `record/`. Nothing was changed |
+| `This repository is public on GitHub` or `This repository is not private on GitHub` | You are in the template, or your copy is public | In the template: [make your own copy](../README.md#make-your-copy). In your copy: follow [If your copy was ever public](security.md#if-your-copy-was-ever-public) |
 | `Warning: could not check that this repository is private` | `./start.sh` could not ask GitHub | Look on GitHub. The label next to the name must say **Private** |
 | `no Chromium found` | The browser that makes PDFs is missing | Run `uv run playwright install --with-deps chromium` |
-| An error that names `pdfinfo` or `pdftotext` | poppler is missing | Install poppler. See [Install the tools](../README.md#install-the-tools) |
-| A message that says `uv` is `not found` | uv is not installed, or the terminal is old | Open a new terminal. If that does not help, install uv again. See [Install the tools](../README.md#install-the-tools) |
-| `the one-page summary runs to` more than one page | The summary is too long | Shorten summary lines, asks or medicine notes |
+| An error that names `pdfinfo` or `pdftotext` | poppler is missing | Install poppler. See [Install the tools](#install-the-tools) |
+| A message that says `uv` is `not found` | uv is not installed, or the terminal is old | Open a new terminal. If that does not help, install uv again |
 | `pdfs/ left unchanged` | One document failed to build | Fix the error shown above that line, then run `./pdfs.sh` again |
-| A red cross on the `private` check | Your copy may not be private | Open the check and read the message. Make your copy private |
-| `rejected` when you run `git push` | Your copy on GitHub has changes that this computer does not have | Run `git pull`, then `git push` again |
-| `Please tell me who you are` from Git | Git does not know your name and email address | Follow [Tell Git who you are](../README.md#tell-git-who-you-are), then run the command again |
-
+| `Please tell me who you are` from Git | Git does not know your name and email address | Follow [Tell Git who you are](#tell-git-who-you-are), then run the command again |

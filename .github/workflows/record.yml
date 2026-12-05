@@ -1,0 +1,283 @@
+name: record
+
+# Builds your record in your private copy and commits the result to it:
+# the starter record on first use, a requested appointment, pdfs/ and
+# BUILD-REPORT.md. It never runs in the template.
+# No artifacts, nothing from the record in any cache, nothing from the
+# record in the log. Messages go in BUILD-REPORT.md, never in the log.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "record/**"
+      - "appointments/**"
+      - "documents/**"
+      - "notes/**"
+      - "medrec/**"
+      - "start.sh"
+      - "pdfs.sh"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/record.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+# Quick edits build once: a newer run stops an older one.
+# One group per branch, so a run on another branch never stops this one.
+concurrency:
+  group: record-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository != 'modem7/medical-record-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      # Runs before checkout, so nothing from the record is on the runner yet.
+      - name: Repository is private and the branch is the default branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${DEFAULT_BRANCH:-}" ] || [ "${GITHUB_REF:-}" != "refs/heads/${DEFAULT_BRANCH}" ]; then
+            echo "::error::This workflow runs only on the default branch. Stopping."
+            exit 1
+          fi
+          if ! visibility=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility 2>/dev/null); then
+            echo "::error::Could not read the repository visibility. Stopping."
+            exit 1
+          fi
+          if [ "$visibility" != "private" ]; then
+            echo "::error::The repository is not private. It holds health data: stopping."
+            exit 1
+          fi
+
+      # Latest default branch, so a re-run is never stale.
+      # No saved token: only the push gets one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install fonts and PDF tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils fonts-crosextra-carlito
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          uv sync --locked
+
+      # Read the pin from pyproject.toml, so the cached browser matches the library.
+      - name: Read the Playwright version
+        id: playwright
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          version=$(grep -m1 -oP 'playwright==\K[0-9.]+' pyproject.toml 2>/dev/null) || version=""
+          # The first match only: one line may hold more than one.
+          version=${version%%$'\n'*}
+          if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "::error::Could not read the Playwright version from pyproject.toml."
+            exit 1
+          fi
+          echo "version=${version}" >>"$GITHUB_OUTPUT"
+
+      # The only cache: the browser, which holds nothing from the record.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          uv run playwright install --with-deps chromium
+
+      # First use only: copy the blank starter record.
+      # If only one of the two exists, the build report explains it.
+      - name: Copy the starter record
+        id: starter
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -e record ] || [ -L record ] || [ -e documents/index.yaml ] || [ -L documents/index.yaml ]; then
+            echo "A record is already there. The starter record was not copied."
+            exit 0
+          fi
+          if ! bash ./start.sh </dev/null >"${RUNNER_TEMP}/start.log" 2>&1; then
+            echo "::error::Could not copy the starter record. Select Re-run jobs to try again."
+            exit 1
+          fi
+          echo "copied=yes" >>"$GITHUB_OUTPUT"
+          echo "Copied the starter record."
+
+      # All output goes to a file that is never printed: it can hold record content.
+      # The step itself does not fail; the last step does.
+      - name: Build the PDFs
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+          report=BUILD-REPORT.md
+          log="${RUNNER_TEMP}/record-build.log"
+          # The module writes a new report when it needs one.
+          # rm removes a link, never what it points to.
+          if ! rm -f -- "$report" >/dev/null 2>&1; then
+            echo "::error::Could not remove the old build report. Stopping."
+            exit 1
+          fi
+          rc=0
+          uv run python -m medrec.web </dev/null >"$log" 2>&1 || rc=$?
+          echo "code=${rc}" >>"$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ] && [ ! -e "$report" ] && [ ! -L "$report" ]; then
+            # The module stopped before it wrote a report: save the log instead.
+            # The fence is longer than any run of backticks in the log.
+            longest=$(awk '{ s = $0; while (match(s, /`+/)) { if (RLENGTH > m) m = RLENGTH; s = substr(s, RSTART + RLENGTH) } } END { print m + 0 }' "$log" 2>/dev/null) || longest=0
+            size=$((longest + 1))
+            [ "$size" -ge 3 ] || size=3
+            fence=$(printf '%*s' "$size" '' | tr ' ' '`')
+            if ! {
+              printf '%s\n\n' "# Build report"
+              printf '%s\n\n' "The build stopped before it could write its own report. The old PDFs were kept."
+              printf '%s\n\n' "Read the messages below. If they do not help, open Actions, select the failed run and select Re-run jobs."
+              printf '%s\n\n' "## Build messages"
+              printf '%stext\n' "$fence"
+              cat -- "$log"
+              printf '\n%s\n' "$fence"
+            } >"$report" 2>/dev/null; then
+              echo "::error::Could not write the build report. Stopping."
+              exit 1
+            fi
+          fi
+
+      # Every git command is silenced: its output could name a file.
+      # Messages never name a file from the record.
+      - name: Commit and push
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          STARTER_COPIED: ${{ steps.starter.outputs.copied }}
+          BUILD_CODE: ${{ steps.build.outputs.code }}
+        run: |
+          set -euo pipefail
+          set +x
+          fail() {
+            echo "::error::$1"
+            exit 1
+          }
+          [ -n "${DEFAULT_BRANCH:-}" ] || fail "Could not tell which branch is the default branch. Not pushing."
+          allowed=(BUILD-REPORT.md appointments)
+          links=(pdfs BUILD-REPORT.md appointments)
+          # A failed build with no pdfs/ was stopped in the middle of the swap:
+          # the old PDFs stay in the last commit. Leftover .pdfs-* folders are never staged.
+          if [ "${BUILD_CODE:-}" = "0" ] || [ -d pdfs ]; then
+            allowed+=(pdfs)
+          fi
+          if [ "${STARTER_COPIED:-}" = "yes" ]; then
+            allowed+=(record documents/index.yaml)
+            links+=(record documents documents/index.yaml)
+          fi
+          # git never follows a link, but a link here is never expected.
+          for p in "${links[@]}"; do
+            [ ! -L "$p" ] || fail "A file or folder that GitHub updates is a link. Not committing."
+          done
+          # Only paths in the last commit, files, or folders that hold a file:
+          # git refuses any other, and the report would be lost.
+          paths=()
+          for p in "${allowed[@]}"; do
+            if git cat-file -e "HEAD:$p" >/dev/null 2>&1; then
+              paths+=("$p")
+            elif [ -d "$p" ]; then
+              found=$(find "$p" ! -type d -print -quit 2>/dev/null) || found=""
+              [ -z "$found" ] || paths+=("$p")
+            elif [ -e "$p" ]; then
+              paths+=("$p")
+            fi
+          done
+          if [ "${#paths[@]}" -eq 0 ]; then
+            echo "Nothing changed. Nothing to commit."
+            exit 0
+          fi
+          # -f: a broad .gitignore rule must not skip a file. -A: removals count.
+          git add -A -f -- "${paths[@]}" >/dev/null 2>&1 || fail "Could not stage the changes."
+          rc=0
+          git diff --cached --quiet -- "${paths[@]}" >/dev/null 2>&1 || rc=$?
+          case "$rc" in
+            0)
+              echo "Nothing changed. Nothing to commit."
+              exit 0
+              ;;
+            1) ;;
+            *) fail "Could not compare the changes with the last commit." ;;
+          esac
+          before=$(git rev-parse -q --verify HEAD 2>/dev/null) || fail "Could not read the last commit."
+          # --only commits these paths alone, whatever else is staged. No hooks.
+          git -c core.hooksPath=/dev/null -c commit.gpgsign=false \
+            -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q --no-verify --only -m "Update documents" -- "${paths[@]}" >/dev/null 2>&1 ||
+            fail "Could not commit the changes."
+          # Check again: the commit sits on the last one and holds nothing else.
+          parent=$(git rev-parse -q --verify "HEAD^" 2>/dev/null) || parent=""
+          [ "$parent" = "$before" ] || fail "The new commit is not where it should be. Not pushing."
+          excludes=()
+          for p in "${paths[@]}"; do
+            excludes+=(":(exclude)$p")
+          done
+          rc=0
+          git diff --quiet "$before" HEAD -- . "${excludes[@]}" >/dev/null 2>&1 || rc=$?
+          [ "$rc" -eq 0 ] || fail "The commit holds other files. Not pushing."
+          # Check again just before the push.
+          visibility=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility 2>/dev/null) ||
+            fail "Could not read the repository visibility. Not pushing."
+          [ "$visibility" = "private" ] || fail "The repository is not private. Not pushing."
+          # The helper reads the token from the environment when git asks.
+          # The empty helper first drops any other configured helper.
+          # shellcheck disable=SC2016 # expanded by the helper's shell, not here
+          helper='!f() { test "$1" = get || return 0; echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
+          git -c core.hooksPath=/dev/null -c credential.helper= -c "credential.helper=${helper}" push -q origin "HEAD:refs/heads/${DEFAULT_BRANCH}" >/dev/null 2>&1 ||
+            fail "The push was rejected, probably because the branch moved during the run. A newer run builds again. If none starts, run the record workflow again."
+          echo "Committed and pushed the updated documents."
+
+      - name: Report the result
+        shell: bash
+        env:
+          BUILD_CODE: ${{ steps.build.outputs.code }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ "${BUILD_CODE:-}" != "0" ]; then
+            echo "::error::The build or the appointment request failed. Open BUILD-REPORT.md in your repository."
+            exit 1
+          fi
+          if [ -f BUILD-REPORT.md ]; then
+            echo "::warning::The PDFs were built, but there are warnings. Open BUILD-REPORT.md in your repository."
+          fi

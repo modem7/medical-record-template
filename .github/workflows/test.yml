@@ -1,6 +1,7 @@
 name: test
 
 # Invented data only: nothing here may build your record or upload output.
+# Runs only in the template, so your copy spends no Actions minutes on it.
 
 on:
   push:
@@ -13,6 +14,7 @@ permissions:
 
 jobs:
   test:
+    if: github.repository == 'modem7/medical-record-template'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

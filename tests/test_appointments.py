@@ -222,3 +222,10 @@ def test_sheet_never_shows_own_update_source(demo):
     assert any("Placebex" in line for line in read_prep(folder).updates)
     for text in (markdown_from_blocks(doc), text_from_blocks(doc)):
         assert "My update" not in text and "Source" not in text
+
+
+@pytest.mark.parametrize("day", ["\uff12\uff10\uff12\uff16-07-01", "2026-07-\u0660\u0661"])
+def test_new_refuses_digits_that_are_not_ascii(demo, day):
+    with pytest.raises(ValueError):
+        new_appointment(rec_of(demo), "gp", day)
+    assert not (demo / "appointments").exists()
