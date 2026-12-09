@@ -117,6 +117,32 @@ def label(data: dict) -> str:
     return ""
 
 
+def yaml_problem(exc: Exception) -> str:
+    """Say in plain words what is wrong in a YAML file and on which line."""
+    mark = getattr(exc, "problem_mark", None)
+    raw = (getattr(exc, "problem", None) or "").lower()
+    context = (getattr(exc, "context", None) or "").lower()
+    hints = (
+        ("mapping values are not allowed", "a colon is in the wrong place. Put the whole text in quotes if it contains a colon"),
+        ("found character '\\t'", "a tab was used. Use spaces to indent"),
+        ("expected ',' or ']'", "a list in square brackets is not closed or has a missing comma"),
+        ("expected ',' or '}'", "a group in curly brackets is not closed or has a missing comma"),
+        ("end of stream", "a quote or bracket was opened and never closed"),
+        ("expected <block end>", "a line is indented differently from the lines around it"),
+        ("could not find expected ':'", "a line is missing its colon, or is indented wrongly"),
+        ("did not find expected key", "a line is indented differently from the lines around it"),
+        ("did not find expected '-'", "a list item does not start with a dash and a space"),
+        ("found duplicate key", "the same name is used twice"),
+        ("found unexpected ':'", "a colon is in the wrong place. Put the whole text in quotes if it contains a colon"),
+        ("found undefined alias", "a * or & mark is used. Put the text in quotes"),
+        ("cannot start any token", "a character cannot start a value here. Put the text in quotes"),
+    )
+    what = next((h for key, h in hints if key in raw or key in context), "")
+    where = f"line {mark.line + 1}, column {mark.column + 1}" if mark else "an unknown place"
+    detail = getattr(exc, "problem", None) or str(exc)
+    return f"{what}, near {where}" if what else f"{detail}, near {where}"
+
+
 def _read_yaml(root: Path, rel: str, errors: list[str]) -> dict | None:
     path = root / rel
     if not path.exists():
@@ -126,7 +152,7 @@ def _read_yaml(root: Path, rel: str, errors: list[str]) -> dict | None:
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
-        errors.append(f"{rel}: not valid YAML: {exc}")
+        errors.append(f"{rel}: not valid YAML: {yaml_problem(exc)}")
         return None
     if data is None:
         return {}

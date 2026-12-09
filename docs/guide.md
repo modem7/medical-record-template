@@ -48,7 +48,7 @@ Robin Sample is not a real person.
 
 **Source.** An entry can have a `source` line that says where the information came from.
 Professional documents print it as `(Source: ...)`.
-If it starts with `My update`, only your personal record shows it.
+If it starts with `My update`, only the `source` line is hidden from professional documents. The entry itself still appears.
 Do not put private words or file paths in a `source` line that others will see.
 
 **Dates.** Write `2026`, `2026-03` or `2026-03-14`, as exactly as you know it.
@@ -156,7 +156,7 @@ Nobody checks the pages before GitHub saves them.
 Do not put your own files in `pdfs/`: each build replaces the whole folder. Letters go in `documents/`.
 A PDF that you download stays on your device until you delete it.
 
-A longer professional document also gets a one-page summary, in a file that ends `_summary`.
+Every professional document also gets a one-page summary, in a file that ends `_summary`. The exceptions are a results sheet and a document whose audience has `max_pages: 1`.
 If the summary would be longer than one page, the build fails. Shorten your summary lines, asks or medicine notes.
 
 If the build has warnings, you see a green tick and a file named `BUILD-REPORT.md`. Read it.
@@ -196,6 +196,8 @@ Fourth, add results, changes and things to follow up to your record. Then prepar
    ```
 
    You should see: your lines in the file. What you write there appears on the sheet exactly as written.
+
+   `updates` lists changes in your record since your last appointment of that type. For a first appointment of that type there is nothing to compare with, so it starts as `updates: []`, an empty list, and the sheet leaves out the "Updates since last time" part. You can add your own lines in the same way as for `questions`.
 5. Commit the change to `main`, then wait for the `record` run.
    You should see: the appointment sheet in the folder of that audience under `pdfs/`.
 6. Read the sheet.

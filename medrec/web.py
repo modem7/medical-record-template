@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 from . import appointments, model, pdfs
+from .model import yaml_problem
 from .build import REPO
 
 REQUEST = "appointments/new.yaml"
@@ -106,7 +107,7 @@ def _read_request(root: Path) -> dict | None:
     try:
         raw = yaml.safe_load(text)
     except yaml.YAMLError as exc:
-        raise RequestError([f"{REQUEST}: not valid YAML: {exc}"]) from None
+        raise RequestError([f"{REQUEST}: not valid YAML: {yaml_problem(exc)}"]) from None
     except ValueError as exc:  # an impossible date, such as month 13
         raise RequestError([_bad_date(text, exc)]) from None
     if raw is None:

@@ -13,7 +13,7 @@ import yaml
 
 from .build import PageError, file_stem
 from .dates import on_or_after, parse_date
-from .model import PERSONAL, Record, RecordError
+from .model import PERSONAL, Record, RecordError, yaml_problem
 from .pdf import check_blocks, write_pdf
 from .render import html_from_blocks, markdown_from_blocks, text_from_blocks
 from .view import visible
@@ -62,7 +62,7 @@ def read_prep(folder: Path) -> Appointment:
     except FileNotFoundError:
         raise RecordError([f"{rel}: file is missing"]) from None
     except yaml.YAMLError as exc:
-        raise RecordError([f"{rel}: not valid YAML: {exc}"]) from None
+        raise RecordError([f"{rel}: not valid YAML: {yaml_problem(exc)}"]) from None
     if not isinstance(raw, dict):
         raise RecordError([f"{rel}: top level must be a mapping"])
     errors = [f"{rel}: unknown field {k!r}" for k in raw if k not in PREP_KEYS]

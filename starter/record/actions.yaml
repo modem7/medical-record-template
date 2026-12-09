@@ -6,11 +6,11 @@
 # Actions that are done are not shown in documents for other people.
 # They stay in your personal record.
 # To use the example, remove the "# " at the start of each of its lines.
+# "due:" is optional. A due date in the past gives a warning in the build report.
 
 items:
   # - title: Chase the referral to the example clinic
   #   owner: GP surgery
   #   status: open
-  #   raised: 2025-10
-  #   due: 2026-01
+  #   raised: 2026-12
   #   for: [gp]

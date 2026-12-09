@@ -34,7 +34,7 @@ You do this once.
 ### Wait for the first build
 
 1. In your copy, select **Actions**.
-2. Wait for a green tick next to the run of `record`. This takes a few minutes.
+2. Wait for a green tick next to the run of `record`. This takes about a minute.
 3. If there is no `record` run, select `record` in the list on the left, then **Run workflow**, then **Run workflow** again.
 
 Your copy now has a blank record in the `record/` folder and the first PDFs in the `pdfs/` folder.

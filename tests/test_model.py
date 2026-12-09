@@ -189,3 +189,19 @@ def test_stray_yaml_file(demo, rel):
 def test_other_documents_files_allowed(demo):
     (demo / "documents" / "2026-06-letter.yaml").write_text("not: read\n")
     load(demo, today=date(2026, 6, 1))
+
+
+@pytest.mark.parametrize("text, words", [
+    ("date: [2026\n", "not closed"),
+    ("a: b: c\n", "colon is in the wrong place"),
+    ("x:\n\t- 1\n", "tab was used"),
+    ("a: 'open\n", "never closed"),
+])
+def test_yaml_problem_is_plain_words_with_a_line(text, words):
+    import yaml
+
+    from medrec.model import yaml_problem
+    with pytest.raises(yaml.YAMLError) as caught:
+        yaml.safe_load(text)
+    message = yaml_problem(caught.value)
+    assert words in message and "near line" in message
