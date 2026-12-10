@@ -3,58 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The appointment cycle</title>
+  <title>Appointment cycle</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; background: #2d3142; color: #f5f5f5; padding: 3rem 2rem; }
-    .frame { max-width: 1200px; margin: 0 auto; }
-    h1 { font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
-    svg { width: 100%; min-width: 1000px; display: block; font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; }
-    .name { fill: #f5f5f5; font-size: 20px; font-weight: 700; text-anchor: middle; }
-    .sub { fill: #bfc0c0; font-size: 16px; text-anchor: middle; }
-    .node { fill: #373c50; stroke: #bfc0c0; stroke-width: 1; }
-    .focal { fill: #4a3f45; stroke: #f08a59; stroke-width: 2; }
-    .line { fill: none; stroke: #bfc0c0; stroke-width: 1.5; }
-    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="frame">
+    <p class="eyebrow">Loop · Medical record template</p>
     <h1>The appointment cycle</h1>
+
     <div class="diagram-container">
-      <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="appointment-cycle-title appointment-cycle-desc">
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="appointment-cycle-title appointment-cycle-desc">
         <title id="appointment-cycle-title">The appointment cycle</title>
-        <desc id="appointment-cycle-desc">Four steps in a circle: prepare a sheet, attend the appointment, record what happened, update your record, then prepare again.</desc>
+        <desc id="appointment-cycle-desc">Four steps in a circle: prepare a sheet, attend the appointment, record what happened, then update your record, which feeds the next preparation.</desc>
         <defs>
-          <marker id="appointment-cycle-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a6580"/></marker>
         </defs>
-        <rect width="100%" height="100%" fill="#2d3142"/>
 
-        <path class="line" d="M644 76 H788 Q796 76 796 84 V172" marker-end="url(#appointment-cycle-arrow)"/>
-        <path class="line" d="M796 268 V356 Q796 364 788 364 H644" marker-end="url(#appointment-cycle-arrow)"/>
-        <path class="line" d="M356 364 H212 Q204 364 204 356 V268" marker-end="url(#appointment-cycle-arrow)"/>
-        <path class="line" d="M204 172 V84 Q204 76 212 76 H356" marker-end="url(#appointment-cycle-arrow)"/>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
 
-        <rect class="focal" x="356" y="28" width="288" height="96" rx="6"/>
-        <text class="name" x="500" y="62">1. Prepare</text>
-        <text class="sub" x="500" y="88">Write questions in prep.yaml</text>
-        <text class="sub" x="500" y="108">Build the sheet and read it</text>
+        <!-- Ring flow: circular arcs on one circle (centre 480,288, radius 192), clockwise.
+             Solid = the code or the guide shows the step. Dashed = inferred: a step you do yourself, the code does not show it. -->
+        <path data-from="prepare" data-to="attend" data-source="docs/guide.md:171-172; medrec/appointments.py:207"
+              d="M576,121.72 A192,192 0 0 1 667.54,246.84" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-from="attend" data-to="record-what-happened" data-inferred="true" data-source="docs/guide.md:172-173 (a step you do; no code)"
+              d="M667.78,328 A192,192 0 0 1 577.04,453.67" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path data-from="record-what-happened" data-to="update-your-record" data-inferred="true" data-source="docs/guide.md:173-174 (a step you do; no code)"
+              d="M384,454.28 A192,192 0 0 1 292.46,329.16" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path data-from="update-your-record" data-to="prepare" data-source="medrec/appointments.py:179; docs/guide.md:174"
+              d="M292.22,248 A192,192 0 0 1 382.96,122.33" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <rect class="node" x="652" y="172" width="288" height="96" rx="6"/>
-        <text class="name" x="796" y="206">2. Attend</text>
-        <text class="sub" x="796" y="232">Take the sheet with you</text>
-        <text class="sub" x="796" y="252">Use it to ask your questions</text>
+        <!-- Write-back spoke: updating your record changes the shared record -->
+        <path data-from="update-your-record" data-to="your-record" data-inferred="true" data-source="docs/guide.md:174 (a step you do; no code)"
+              d="M384,288 H410" fill="none" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
 
-        <rect class="node" x="356" y="316" width="288" height="96" rx="6"/>
-        <text class="name" x="500" y="350">3. Record what happened</text>
-        <text class="sub" x="500" y="376">Write it in outcome.md</text>
-        <text class="sub" x="500" y="396">No document copies this file</text>
+        <!-- Arrow labels on opaque masks, 7px clear of their arcs -->
+        <rect x="636" y="414" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="662" y="423" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INFERRED</text>
+        <rect x="272" y="414" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="298" y="423" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INFERRED</text>
 
-        <rect class="node" x="60" y="172" width="288" height="96" rx="6"/>
-        <text class="name" x="204" y="206">4. Update your record</text>
-        <text class="sub" x="204" y="232">Add results, changes</text>
-        <text class="sub" x="204" y="252">and things to follow up</text>
+        <!-- Stations -->
+        <rect x="384" y="56" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="56" width="192" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="92" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">1 Prepare</text>
+        <text x="480" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Questions in prep.yaml</text>
+
+        <rect x="576" y="248" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="576" y="248" width="192" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="672" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">2 Attend</text>
+        <text x="672" y="300" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Take the sheet with you</text>
+
+        <rect x="384" y="440" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="440" width="192" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1" data-source="medrec/appointments.py:3 (outcome.md is never read by a build)"/>
+        <text x="480" y="476" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">3 Record what happened</text>
+        <text x="480" y="492" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Notes in outcome.md</text>
+
+        <rect x="192" y="248" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="192" y="248" width="192" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="288" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">4 Update your record</text>
+        <text x="288" y="300" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Results and follow-ups</text>
+
+        <!-- Hub -->
+        <rect x="416" y="244" width="128" height="88" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1"/>
+        <text x="480" y="284" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your record</text>
+        <text x="480" y="302" fill="#bfc0c0" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Plain text files</text>
+
+        <!-- Legend strip -->
+        <line x1="40" y1="544" x2="920" y2="544" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="568" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="112" y1="564" x2="140" y2="564" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="152" y="568" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Next step</text>
+        <line x1="256" y1="564" x2="284" y2="564" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-soft)"/>
+        <text x="296" y="568" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Inferred: you do this yourself</text>
+        <rect x="528" y="558" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="552" y="568" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Never copied into any document</text>
       </svg>
     </div>
   </div>
