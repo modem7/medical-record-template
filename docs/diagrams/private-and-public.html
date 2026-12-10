@@ -3,63 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your private copy and the public template</title>
+  <title>Private and public</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; background: #2d3142; color: #f5f5f5; padding: 3rem 2rem; }
-    .frame { max-width: 1200px; margin: 0 auto; }
-    h1 { font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
     .diagram-container { width: 100%; overflow-x: auto; }
-    svg { width: 100%; min-width: 1000px; display: block; font-family: Carlito, 'Liberation Sans', system-ui, sans-serif; }
-    .zone { fill: none; stroke: #6b7088; stroke-width: 1; stroke-dasharray: 6 4; }
-    .zone-label { fill: #bfc0c0; font-size: 14px; letter-spacing: 0.14em; }
-    .name { fill: #f5f5f5; font-size: 20px; font-weight: 700; text-anchor: middle; }
-    .sub { fill: #bfc0c0; font-size: 16px; text-anchor: middle; }
-    .label { fill: #bfc0c0; font-size: 13px; letter-spacing: 0.1em; text-anchor: middle; }
-    .node { fill: #373c50; stroke: #bfc0c0; stroke-width: 1; }
-    .focal { fill: #4a3f45; stroke: #f08a59; stroke-width: 2; }
-    .line { fill: none; stroke: #bfc0c0; stroke-width: 1.5; }
-    .dashed { stroke-dasharray: 5 4; }
-    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="frame">
-    <h1>Your private copy and the public template</h1>
+    <p class="eyebrow">Nested · Medical record template</p>
+    <h1>Private and public</h1>
+
     <div class="diagram-container">
-      <svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="private-and-public-title private-and-public-desc">
-        <title id="private-and-public-title">Your private copy and the public template</title>
-        <desc id="private-and-public-desc">The public template holds the tool, a blank starter record and an invented example. You make a private copy for your own record. Only ideas and fixes go back, never health details.</desc>
+      <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="private-and-public-title private-and-public-desc">
+        <title id="private-and-public-title">Private and public</title>
+        <desc id="private-and-public-desc">The public template holds the tool, a blank starter record and an invented example; you use it to make a private copy that holds your record, letters and PDF documents, and only ideas and fixes go back, never health details.</desc>
         <defs>
-          <marker id="private-and-public-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bfc0c0"/></marker>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
         </defs>
-        <rect width="100%" height="100%" fill="#2d3142"/>
 
-        <rect class="zone" x="24" y="24" width="352" height="312" rx="8"/>
-        <text class="zone-label" x="44" y="56">PUBLIC: ANYONE CAN SEE IT</text>
-        <rect class="zone" x="624" y="24" width="352" height="312" rx="8"/>
-        <text class="zone-label" x="644" y="56">PRIVATE: HOLDS HEALTH DATA</text>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
 
-        <line class="line" x1="344" y1="152" x2="656" y2="152" marker-end="url(#private-and-public-arrow)"/>
-        <line class="line dashed" x1="656" y1="232" x2="344" y2="232" marker-end="url(#private-and-public-arrow)"/>
+        <!-- Rings: outer = public (broad), inner = private (narrow). Fills step up inward. -->
+        <rect x="40" y="72" width="880" height="392" rx="8" fill="rgba(45,49,66,0.015)" stroke="rgba(45,49,66,0.40)" stroke-width="1"
+              data-source="docs/security.md:7"/>
+        <rect x="56" y="76" width="152" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="132" y="85" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">PUBLIC: ANYONE CAN SEE IT</text>
 
-        <rect x="420" y="122" width="160" height="22" fill="#2d3142"/>
-        <text class="label" x="500" y="138">USE TEMPLATE</text>
-        <rect x="420" y="240" width="160" height="22" fill="#2d3142"/>
-        <text class="label" x="500" y="256">IDEAS AND FIXES</text>
-        <text class="sub" x="500" y="284">Never health details</text>
+        <rect x="544" y="104" width="344" height="328" rx="8" fill="rgba(45,49,66,0.03)" stroke="#4f5d75" stroke-width="1"
+              data-source="docs/security.md:8; .github/workflows/private.yml:3"/>
+        <rect x="560" y="108" width="156" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="638" y="117" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">PRIVATE: HOLDS HEALTH DATA</text>
 
-        <rect class="node" x="56" y="104" width="288" height="176" rx="6"/>
-        <text class="name" x="200" y="146">Public template</text>
-        <text class="sub" x="200" y="184">The tool</text>
-        <text class="sub" x="200" y="210">A blank starter record</text>
-        <text class="sub" x="200" y="236">An invented example</text>
+        <!-- Arrows: two straight lines between facing box edges, 56px apart -->
+        <path data-from="public-template" data-to="private-copy" data-source="README.md:28-30; start.sh:23"
+              d="M312,240 H576" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path data-from="private-copy" data-to="public-template" data-source="docs/security.md:9; SECURITY.md:21"
+              d="M576,296 H312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <rect class="focal" x="656" y="104" width="288" height="176" rx="6"/>
-        <text class="name" x="800" y="146">Your private copy</text>
-        <text class="sub" x="800" y="184">Your record and letters</text>
-        <text class="sub" x="800" y="210">Your PDF documents</text>
-        <text class="sub" x="800" y="236">Never fork. Never make public.</text>
+        <rect x="406" y="220" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="444" y="229" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USE TEMPLATE</text>
+        <rect x="406" y="276" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="444" y="285" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IDEAS, FIXES</text>
+        <text x="444" y="324" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="middle">Never health details</text>
+
+        <!-- Nodes -->
+        <rect x="72" y="184" width="240" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="184" width="240" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="192" y="240" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Public template</text>
+        <text x="192" y="266" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">The tool</text>
+        <text x="192" y="284" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">A blank starter record</text>
+        <text x="192" y="302" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">An invented example</text>
+
+        <rect x="576" y="184" width="280" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="576" y="184" width="280" height="168" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="716" y="240" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your private copy</text>
+        <text x="716" y="266" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Your record</text>
+        <text x="716" y="284" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Your letters</text>
+        <text x="716" y="302" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Your PDF documents</text>
+
+        <text x="716" y="396" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="middle" data-source="README.md:17-18; docs/security.md:8">Never fork. Never make public.</text>
+
+        <!-- Legend strip -->
+        <line x1="40" y1="512" x2="920" y2="512" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="536" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="112" y="526" width="16" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="136" y="536" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Holds your health details</text>
+        <rect x="320" y="526" width="16" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="344" y="536" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Invented data only</text>
       </svg>
     </div>
   </div>

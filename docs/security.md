@@ -2,7 +2,7 @@
 
 Back to the [README](../README.md).
 
-![Diagram: the public template holds the tool, a blank starter record and an invented example. You use it to make a private copy that holds your record. Only ideas and fixes go back, never health details.](images/diagram-private-and-public.png)
+![Diagram: the public template holds the tool, a blank starter record and an invented example. You use it to make a private copy that holds your record. Only ideas and fixes go back, never health details.](images/diagram-private-and-public.svg)
 
 The public template can be seen by anyone. It holds the tool, a blank starter record and an invented example.
 Your private copy holds your record, letters and PDF documents. Never fork the template and never make your copy public.

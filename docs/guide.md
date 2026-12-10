@@ -4,7 +4,7 @@ Back to the [README](../README.md).
 
 ## How it works
 
-![Diagram: your record builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record.](images/diagram-one-record.png)
+![Diagram: your record builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record.](images/diagram-one-record.svg)
 
 You write your record once, in plain text files.
 You edit them on the GitHub website. After each change, GitHub builds your documents again.
@@ -101,14 +101,18 @@ how_i_work:
 An **audience** is a person or group that you make a document for, such as `gp`.
 Your audiences are listed in `record/audiences.yaml`.
 
-![Diagram: a table of what you write on an entry and which documents can show it.](images/diagram-who-sees-what.png)
+This table shows which documents can show an entry, for what you write on it.
 
-The picture shows the main rules. The table below adds what happens with no `for` line.
-`for: [gp]` shows in the GP document and your personal record.
-`for: [gp, communication]` also shows on the communication sheet.
-`for: [all]` shows in all of these and on the test results sheet.
-`for: []` and a `private_note` line show only in your personal record.
+| What you write | GP document | Communication sheet | Test results sheet | Personal record |
+|---|---|---|---|---|
+| `for: [gp]` | Shown | Not shown | Not shown | Shown |
+| `for: [gp, communication]` | Shown | Shown | Not shown | Shown |
+| `for: [all]` | Shown | Shown | Shown | Shown |
+| `for: []` | Not shown | Not shown | Not shown | Shown |
+| A `private_note` line | Not shown | Not shown | Not shown | Shown |
+
 A document shows an entry only if it also includes that section.
+The next table adds what happens with no `for` line.
 
 | You write | Who sees the entry |
 |---|---|
@@ -166,7 +170,7 @@ To build again without a change, select **Actions**, `record`, **Run workflow**,
 
 ## Appointments
 
-![Diagram: four steps in a circle. Prepare a sheet, attend, record what happened, then update your record.](images/diagram-appointment-cycle.png)
+![Diagram: four steps in a circle around your record. Prepare a sheet, attend, record what happened, then update your record, which feeds the next sheet.](images/diagram-appointment-cycle.svg)
 
 First, write your questions in `prep.yaml`, wait for the build and read the sheet.
 Second, take the sheet to the appointment and use it to ask your questions.
