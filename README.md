@@ -9,6 +9,13 @@ The tool builds a clear PDF for each professional you see.
 The picture shows a one-page summary built from an invented record. Robin Sample is not a real person.
 It has the name, date of birth and health number, why Robin is there, what Robin is asking for, a short summary, medicines and things to follow up.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagram-one-record-dark.svg">
+  <img alt="Diagram: your record builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record." src="docs/images/diagram-one-record.svg">
+</picture>
+
+Your record is the only place you write each fact. The tool builds every document from it.
+
 You need a free GitHub account and a web browser.
 You do not need to install anything.
 You edit text files on the GitHub website, and GitHub builds your PDFs.
