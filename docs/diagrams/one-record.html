@@ -31,34 +31,35 @@
         <desc id="one-record-desc">Your record, kept as plain text files, builds a GP document, a physiotherapist document, a communication sheet, a test results sheet and your personal record.</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
-          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
         </defs>
         <rect width="100%" height="100%" fill="#f5f5f5"/>
 
-        <!-- Evidence: examples/robin-sample/record/audiences.yaml lists gp, physio, communication and additional (test results); the personal record is the view that shows every entry (medrec/view.py PERSONAL) -->
+        <!-- Evidence: examples/robin-sample/record/audiences.yaml lists gp, physio, communication and additional (test results, sections: [results]); an entry shows to an audience when its for: line names it (medrec/view.py visible); the personal record shows every entry (medrec/view.py PERSONAL) -->
         <path d="M260,256 H332 Q340,256 340,248 V128 Q340,120 348,120 H520" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
         <path d="M260,268 H392 Q400,268 400,260 V208 Q400,200 408,200 H520" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
         <line x1="260" y1="280" x2="520" y2="280" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
         <path d="M260,292 H392 Q400,292 400,300 V352 Q400,360 408,360 H520" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
         <path d="M260,304 H332 Q340,304 340,312 V432 Q340,440 348,440 H520" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
 
-        <!-- Edge labels: audience keys in examples/robin-sample/record/audiences.yaml; the personal record shows every entry (medrec/view.py PERSONAL) -->
-        <rect x="452" y="114" width="21" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="462" y="123" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GP</text>
-        <rect x="441" y="194" width="42" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="462" y="203" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PHYSIO</text>
-        <rect x="423" y="274" width="79" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="462" y="283" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COMMUNICATION</text>
-        <rect x="431" y="354" width="63" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="462" y="363" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ADDITIONAL</text>
-        <rect x="428" y="434" width="68" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="462" y="443" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALL ENTRIES</text>
+        <!-- Edge labels sit 6px above their line on an opaque mask -->
+        <rect x="402" y="102" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="434" y="111" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FOR THE GP</text>
+        <rect x="432" y="182" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="464" y="191" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FOR PHYSIO</text>
+        <rect x="440" y="262" width="59" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="469.5" y="271" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FOR COMMS</text>
+        <rect x="427" y="342" width="75" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="464.5" y="351" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">RESULTS ONLY</text>
+        <rect x="400" y="422" width="69" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="434.5" y="431" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ALL ENTRIES</text>
 
-        <rect x="60" y="244" width="200" height="72" rx="6" fill="#f5f5f5"/>
-        <rect x="60" y="244" width="200" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
-        <text x="160" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your record</text>
-        <text x="160" y="294" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">plain text files</text>
-        <text x="160" y="306" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">each fact written once</text>
+        <rect x="40" y="216" width="220" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="216" width="220" height="128" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+        <text x="150" y="256" fill="#bf4520" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your record</text>
+        <text x="150" y="278" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">plain text files</text>
+        <text x="150" y="292" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">each fact written once</text>
+        <text x="150" y="314" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">audiences.yaml picks</text>
+        <text x="150" y="326" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">who sees what</text>
 
         <rect x="520" y="94" width="300" height="52" rx="6" fill="#f5f5f5"/>
         <rect x="520" y="94" width="300" height="52" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
