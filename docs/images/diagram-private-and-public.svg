@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="private-and-public-title private-and-public-desc" id="private-and-public-root">
+        <title id="private-and-public-title">The public template and your private copy</title>
+        <desc id="private-and-public-desc">The public template holds the tool, a blank starter record and an invented example. You use it to make a private copy that holds your record and PDF documents. Only ideas and fixes go back, never health details.</desc>
+        <defs>
+      <style>#private-and-public-root { --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace; }
+      #private-and-public-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #private-and-public-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#private-and-public-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="private-and-public-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Evidence: USE TEMPLATE = README.md step 1 (select Use this template, then Create a new repository); IDEAS, FIXES = docs/security.md "You can send ideas and fixes back to the template. Never send health details." Also docs/security.md (public template holds the tool, a blank starter record and an invented example; your private copy holds your record, letters and PDF documents; never fork, never make public; send ideas and fixes back, never health details). Repo folders starter/ and examples/robin-sample. -->
+        <path d="M380,200 H580" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#private-and-public-arrow)"/>
+        <path d="M580,300 H380" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#private-and-public-arrow)"/>
+        <rect x="442" y="182" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="480" y="191" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">USE TEMPLATE</text>
+        <rect x="442" y="282" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="480" y="291" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IDEAS, FIXES</text>
+        <text x="480" y="326" fill="#bf4520" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="middle">never health details</text>
+
+        <rect x="40" y="60" width="340" height="352" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.015" stroke-opacity="0.30"/>
+        <text x="56" y="82" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">PUBLIC TEMPLATE</text>
+        <text x="56" y="98" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">anyone can see it</text>
+
+        <rect x="580" y="60" width="340" height="352" rx="8" fill="#bf4520" stroke="#bf4520" stroke-width="1.5" fill-opacity="0.08"/>
+        <text x="596" y="82" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">YOUR PRIVATE COPY</text>
+        <text x="596" y="98" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">only you can see it</text>
+
+        <rect x="72" y="116" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="116" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="210" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The tool</text>
+        <text x="210" y="162" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">builds your documents</text>
+
+        <rect x="72" y="216" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="216" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="210" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Blank starter record</text>
+        <text x="210" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ready for you to fill in</text>
+
+        <rect x="72" y="316" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="316" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="210" y="344" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Invented example</text>
+        <text x="210" y="362" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">a sample to look at</text>
+
+        <rect x="612" y="116" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="612" y="116" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="750" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your record and letters</text>
+        <text x="750" y="162" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">your health details</text>
+
+        <rect x="612" y="216" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="612" y="216" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="750" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PDF documents</text>
+        <text x="750" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">your own files</text>
+
+        <rect x="612" y="316" width="276" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="612" y="316" width="276" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <text x="750" y="344" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Never fork it</text>
+        <text x="750" y="362" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">and never make it public</text>
+
+        <line x1="30" y1="460" x2="930" y2="460" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="30" y="484" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="110" y1="480" x2="140" y2="480" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#private-and-public-arrow)"/>
+        <text x="150" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">copy goes in</text>
+        <line x1="260" y1="480" x2="290" y2="480" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#private-and-public-arrow)"/>
+        <text x="300" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">what may go back</text>
+        <rect x="450" y="474" width="16" height="12" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="474" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">where your record lives</text>
+      </svg>
