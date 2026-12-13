@@ -54,7 +54,7 @@ jobs:
         run: uv run pytest -q
 
       - name: Build the invented example
-        run: ./build.sh --root examples/robin-sample --out "$RUNNER_TEMP/example" all
+        run: uv run python -m medrec.build --root examples/robin-sample --out "$RUNNER_TEMP/example" all
 
       - name: Check the starter record
-        run: ./build.sh --root starter --out "$RUNNER_TEMP/starter" check
+        run: uv run python -m medrec.build --root starter --out "$RUNNER_TEMP/starter" check

@@ -12,6 +12,7 @@ import argparse
 import contextlib
 import io
 import re
+import shutil
 import sys
 import traceback
 from pathlib import Path
@@ -236,17 +237,67 @@ def _run(root: Path) -> int:
     return 0 if status == WARNINGS else 1
 
 
+def start(root: Path, starter: Path) -> int:
+    """Copy the blank starter record into place on first use.
+
+    starter/record becomes record/ and starter/documents/index.yaml becomes
+    documents/index.yaml. Nothing that exists is overwritten. Returns 0 when
+    copied, 1 when anything is in the way or the starter is incomplete.
+
+    This does not check that the repository is private: it copies only blank
+    starter files. The record workflow checks visibility before it runs this
+    and again before it pushes, and that check is the only guard.
+    """
+    src_record = starter / "record"
+    src_index = starter / "documents" / "index.yaml"
+    record = root / "record"
+    documents = root / "documents"
+    index = documents / "index.yaml"
+    if not src_record.is_dir() or not src_index.is_file():
+        print("The starter folder is missing or incomplete, so nothing was copied.")
+        return 1
+    for path in (record, index):
+        if path.exists() or path.is_symlink():
+            print(f"{path.relative_to(root)} already exists, so nothing was copied.")
+            return 1
+    if documents.is_symlink() or (documents.exists() and not documents.is_dir()):
+        print("documents is not a normal folder, so nothing was copied.")
+        return 1
+    made_documents = not documents.exists()
+    try:
+        shutil.copytree(src_record, record, symlinks=True)
+        documents.mkdir(exist_ok=True)
+        shutil.copyfile(src_index, index)
+    except OSError as exc:
+        # Undo only what this run made.
+        shutil.rmtree(record, ignore_errors=True)
+        index.unlink(missing_ok=True)
+        if made_documents:
+            with contextlib.suppress(OSError):
+                documents.rmdir()
+        print(f"Could not copy the starter record: {exc.strerror or exc}")
+        return 1
+    print("Copied the starter record into record/ and documents/index.yaml.")
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m medrec.web",
                                 description="Make a requested appointment, rebuild pdfs/ "
                                             f"and write {REPORT} if something needs attention.")
     p.add_argument("--root", type=Path, default=REPO, help="data root (default: the repository)")
+    p.add_argument("--start", action="store_true",
+                   help="copy the blank starter record into place, then stop")
+    p.add_argument("--starter", type=Path, default=REPO / "starter",
+                   help="starter folder (default: starter in the repository)")
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     root = args.root.resolve()
+    if args.start:
+        return start(root, args.starter.resolve())
     try:
         return _run(root)
     except Exception:  # noqa: BLE001 - reported, never raised

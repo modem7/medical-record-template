@@ -15,8 +15,7 @@ on:
       - "documents/**"
       - "notes/**"
       - "medrec/**"
-      - "start.sh"
-      - "pdfs.sh"
+      - "starter/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/record.yml"
@@ -121,8 +120,6 @@ jobs:
       - name: Copy the starter record
         id: starter
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           set +x
@@ -130,7 +127,7 @@ jobs:
             echo "A record is already there. The starter record was not copied."
             exit 0
           fi
-          if ! bash ./start.sh </dev/null >"${RUNNER_TEMP}/start.log" 2>&1; then
+          if ! uv run python -m medrec.web --start </dev/null >"${RUNNER_TEMP}/start.log" 2>&1; then
             echo "::error::Could not copy the starter record. Select Re-run jobs to try again."
             exit 1
           fi

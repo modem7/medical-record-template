@@ -60,7 +60,6 @@ The [guide](docs/guide.md) says how to add letters and prepare for appointments.
 
 - [Guide](docs/guide.md): what goes in each file, who sees what, appointments, the optional AI assistant and what to do if something goes wrong.
 - [Keep your account and devices safe](docs/security.md).
-- [Work on your own computer](docs/guide.md#work-on-your-own-computer-optional), if you prefer that.
 - [An invented example record](examples/robin-sample/).
 
 ## Privacy and limits

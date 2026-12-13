@@ -152,5 +152,3 @@ Cargo.lock
 .pdfs-new-*/
 .pdfs-old-*/
 
-# Left behind only if ./start.sh is killed before it can clean up
-.start.*/

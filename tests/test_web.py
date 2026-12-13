@@ -338,3 +338,43 @@ def test_report_has_no_timestamp(clean):
     request(clean, "date: soon\naudience: gp\n")
     run(clean)
     assert not re.search(r"\d{2}:\d{2}", report(clean))
+
+
+# ---------- first use: copy the blank starter ----------
+
+
+def test_start_copies_the_starter(tmp_path):
+    assert web.main(["--root", str(tmp_path), "--start", "--starter", str(STARTER)]) == 0
+    assert (tmp_path / "record" / "profile.yaml").is_file()
+    assert (tmp_path / "documents" / "index.yaml").is_file()
+
+
+@pytest.mark.parametrize("present", ["record", "index", "record-link", "documents-file"])
+def test_start_refuses_when_anything_is_in_the_way(tmp_path, present):
+    if present == "record":
+        (tmp_path / "record").mkdir()
+    elif present == "index":
+        (tmp_path / "documents").mkdir()
+        (tmp_path / "documents" / "index.yaml").write_text("documents: []\n")
+    elif present == "record-link":
+        (tmp_path / "record").symlink_to(tmp_path / "nowhere")
+    else:
+        (tmp_path / "documents").write_text("not a folder\n")
+    before = sorted(p.name for p in tmp_path.iterdir())
+    assert web.main(["--root", str(tmp_path), "--start", "--starter", str(STARTER)]) == 1
+    assert sorted(p.name for p in tmp_path.iterdir()) == before
+    if present != "record":
+        assert not (tmp_path / "record").exists() or (tmp_path / "record").is_symlink()
+
+
+def test_start_keeps_an_existing_documents_folder(tmp_path):
+    (tmp_path / "documents").mkdir()
+    (tmp_path / "documents" / "letter.txt").write_text("kept\n")
+    assert web.main(["--root", str(tmp_path), "--start", "--starter", str(STARTER)]) == 0
+    assert (tmp_path / "documents" / "letter.txt").read_text() == "kept\n"
+
+
+def test_start_refuses_without_a_starter(tmp_path):
+    assert web.main(["--root", str(tmp_path / "copy"), "--start",
+                     "--starter", str(tmp_path / "none")]) == 1
+    assert not (tmp_path / "copy").exists()
