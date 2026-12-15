@@ -1,0 +1,31 @@
+_extends: .github
+# https://github.com/apps/settings
+# https://github.com/repository-settings/app
+
+repository:
+  #name: medical-record-template
+  description: "Medical record as code: write each fact once, build a clear summary for each professional"
+  homepage: https://modem7.com
+  topics: accessibility, adhd, autism, communication-passport, github-codespaces, health-records, healthcare, medical-records, neurodivergent, pdf, python, self-advocacy, template, yaml
+
+  private: false
+  has_issues: true
+  has_wiki: false
+  has_downloads: true
+  has_projects: false
+  has_discussions: false
+
+  default_branch: master
+
+  allow_squash_merge: true
+  allow_rebase_merge: true
+  allow_merge_commit: true
+
+  # Auto-delete head branches after merge
+  delete_branch_on_merge: true
+
+  # Always suggest updating PR branches that are behind base
+  allow_update_branch: true
+
+  enable_automated_security_fixes: true
+  enable_vulnerability_alerts: true
